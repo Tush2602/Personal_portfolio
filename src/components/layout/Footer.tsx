@@ -43,7 +43,7 @@ export function Footer() {
         </div>
         <div className={styles.legal}>
           <p suppressHydrationWarning>© {new Date().getFullYear()} Tushar Joshi</p>
-          <p>Uttarakhand &amp; Chandigarh · {profile.origin.split(", ")[1]}</p>
+          <p>{profile.footerLocation}</p>
         </div>
       </div>
     </footer>

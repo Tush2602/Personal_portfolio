@@ -1,5 +1,5 @@
 import type { PreviewKind } from "@/data/projects";
-import { C, MONO, seeded, walk } from "./seeded";
+import { C, MONO, r2, seeded, walk } from "./seeded";
 
 /**
  * Built-in illustrative previews shown until a real screenshot is added in
@@ -14,10 +14,10 @@ export function ProjectPreview({ kind }: { kind: PreviewKind }) {
       return <RecommenderPreview />;
     case "volatility":
       return <VolatilityPreview />;
-    case "vision":
-      return <VisionPreview />;
-    case "ranking":
-      return <RankingPreview />;
+    case "spiral":
+      return <SpiralPreview />;
+    case "transformer":
+      return <TransformerPreview />;
   }
 }
 
@@ -44,7 +44,7 @@ function Grid({ step = 32 }: { step?: number }) {
 // 01 — Production ML pipeline: stage graph + drift monitor + log tail
 // ---------------------------------------------------------------------------
 function PipelinePreview() {
-  const stages = ["INGEST", "PREPROCESS", "TRAIN", "REGISTRY", "SERVE"];
+  const stages = ["INGEST", "ENCODE", "TRAIN", "DRIFT · KS", "SERVE"];
   const x0 = 46;
   const w = 96;
   const gap = 18;
@@ -92,11 +92,11 @@ function PipelinePreview() {
       <rect x={402} y={188} width={192} height={164} rx={2} fill={C.panel} stroke={C.line} />
       {[
         ["$", "pipeline run", C.text],
-        [">", "preprocess ✓", C.body],
-        [">", "experiment logged", C.body],
-        [">", "model registered", C.body],
-        [">", "drift check …", C.accent],
-        [">", "api serving", C.body],
+        [">", "validate ✓", C.body],
+        [">", "scale + encode ✓", C.body],
+        [">", "train logreg ✓", C.body],
+        [">", "ks-test drift …", C.accent],
+        [">", "fastapi serving", C.body],
       ].map(([p, t, col], i) => (
         <text key={i} x={416} y={214 + i * 22} fontFamily={MONO} fontSize={10} fill={col}>
           <tspan fill={C.muted}>{p} </tspan>
@@ -186,55 +186,105 @@ function VolatilityPreview() {
 }
 
 // ---------------------------------------------------------------------------
-// 04 — Vision: intersection with detection boxes
+// 04 — SpiralNet: two interleaved spirals + learned non-linear boundary
 // ---------------------------------------------------------------------------
-function VisionPreview() {
+function SpiralPreview() {
+  const pts = [];
+  for (let cls = 0; cls < 2; cls++) {
+    for (let i = 0; i < 70; i++) {
+      const t = (i / 70) * 3.2 * Math.PI + 0.4;
+      const r = 14 + i * 2.05;
+      const a = t + cls * Math.PI;
+      pts.push(
+        <circle
+          key={`${cls}-${i}`}
+          cx={r2(430 + Math.cos(a) * r)}
+          cy={r2(214 + Math.sin(a) * r * 0.92)}
+          r={3}
+          fill={cls ? C.accent : C.text}
+          opacity={0.85}
+        />,
+      );
+    }
+  }
   return (
     <svg {...svgProps}>
       <rect width={640} height={400} fill={C.bg} />
-      <path d="M0 230 H640 M0 300 H640 M260 0 V400 M380 0 V400" stroke={C.lineMid} strokeWidth={1} />
-      <path d="M0 265 H640 M320 0 V400" stroke={C.muted} strokeDasharray="10 10" />
-      {[
-        [96, 238, 70, 52, "VEHICLE", C.text],
-        [448, 244, 64, 48, "VEHICLE", C.text],
-        [288, 96, 64, 52, "EMERGENCY", C.accent],
-        [300, 322, 46, 40, "VEHICLE", C.text],
-      ].map(([x, y, w, h, label, col], i) => (
-        <g key={i}>
-          <rect x={x as number} y={y as number} width={w as number} height={h as number} fill="none" stroke={col as string} />
-          <text x={x as number} y={(y as number) - 6} fill={col as string} fontFamily={MONO} fontSize={9} letterSpacing={1.4}>
-            {label as string}
-          </text>
-        </g>
-      ))}
+      <Grid step={40} />
       <text x={46} y={52} fill={C.muted} fontFamily={MONO} fontSize={10} letterSpacing={2}>
-        DETECTION · PRIORITY SIGNALLING
+        NON-LINEAR DECISION BOUNDARY
+      </text>
+      {/* linear baseline: a straight line can't separate spirals */}
+      <line x1={250} y1={380} x2={610} y2={50} stroke={C.muted} strokeDasharray="5 5" />
+      <text x={46} y={330} fill={C.muted} fontFamily={MONO} fontSize={9} letterSpacing={1.4}>
+        - - LOGISTIC REGRESSION
+      </text>
+      <text x={46} y={350} fill={C.gold} fontFamily={MONO} fontSize={9} letterSpacing={1.4}>
+        ── NEURAL NETWORK (NUMPY)
+      </text>
+      {pts}
+      {/* network layers glyph */}
+      {[0, 1, 2, 3].map((l) =>
+        Array.from({ length: l === 0 || l === 3 ? 2 : 4 }).map((_, n, arr) => (
+          <circle key={`${l}-${n}`} cx={60 + l * 42} cy={150 + (n - (arr.length - 1) / 2) * 30} r={6} fill="none" stroke={C.lineMid} />
+        )),
+      )}
+      <text x={46} y={236} fill={C.muted} fontFamily={MONO} fontSize={9} letterSpacing={1.2}>
+        FORWARD · BACKPROP · GD
       </text>
     </svg>
   );
 }
 
 // ---------------------------------------------------------------------------
-// 05 — Ranking: rank → admission probability bars (illustrative, unlabeled)
+// 05 — AkharFormer: encoder/decoder stacks + attention matrix
 // ---------------------------------------------------------------------------
-function RankingPreview() {
-  const rnd = seeded(13);
+function TransformerPreview() {
+  const rnd = seeded(27);
+  const cells = [];
+  const n = 9;
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) {
+      const diag = Math.max(0, 1 - Math.abs(r - c) * 0.38);
+      const v = Math.min(1, diag * 0.85 + rnd() * 0.18);
+      cells.push(
+        <rect
+          key={`${r}-${c}`}
+          x={380 + c * 24}
+          y={86 + r * 24}
+          width={21}
+          height={21}
+          fill={v > 0.7 ? C.accent : `rgba(244,243,238,${(v * 0.35).toFixed(3)})`}
+        />,
+      );
+    }
+  }
+  const block = (x: number, label: string) => (
+    <g>
+      {Array.from({ length: 6 }).map((_, i) => (
+        <rect key={i} x={x} y={92 + i * 34} width={110} height={26} rx={2} fill={C.panel} stroke={i === 0 ? C.accent : C.lineMid} />
+      ))}
+      <text x={x} y={80} fill={C.text} fontFamily={MONO} fontSize={9.5} letterSpacing={1.6}>
+        {label}
+      </text>
+    </g>
+  );
   return (
     <svg {...svgProps}>
       <rect width={640} height={400} fill={C.bg} />
       <text x={46} y={52} fill={C.muted} fontFamily={MONO} fontSize={10} letterSpacing={2}>
-        RANK → INSTITUTE / BRANCH OUTLOOK
+        TRANSFORMER FROM SCRATCH · EN → HI
       </text>
-      {Array.from({ length: 8 }).map((_, i) => {
-        const w = 120 + rnd() * 380;
-        const y = 82 + i * 36;
-        return (
-          <g key={i}>
-            <rect x={46} y={y} width={88} height={6} fill={C.muted} />
-            <rect x={150} y={y - 6} width={w} height={18} fill={i === 2 ? C.accent : "rgba(244,243,238,0.12)"} />
-          </g>
-        );
-      })}
+      {block(46, "ENCODER ×6")}
+      {block(200, "DECODER ×6")}
+      <path d="M156 105 C 178 105, 178 160, 200 160" fill="none" stroke={C.accent} strokeWidth={1} />
+      <text x={380} y={80} fill={C.muted} fontFamily={MONO} fontSize={9} letterSpacing={1.6}>
+        CROSS-ATTENTION · 8 HEADS
+      </text>
+      {cells}
+      <text x={46} y={330} fill={C.muted} fontFamily={MONO} fontSize={9} letterSpacing={1.4}>
+        d_model 512 · d_ff 2048 · label smoothing
+      </text>
     </svg>
   );
 }

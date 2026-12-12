@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, FileText } from "lucide-react";
-import { socials } from "@/data/site";
+import { ArrowUpRight, FileText, Globe } from "lucide-react";
+import { socialList, type SocialKey } from "@/data/site";
+import { profile } from "@/data/profile";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { CopyEmail } from "@/components/ui/CopyEmail";
@@ -31,11 +32,17 @@ function LinkedinMark() {
   );
 }
 
-const cards = [
-  { ...socials.github, icon: <GithubMark />, blurb: "Repositories, experiments and tests." },
-  { ...socials.linkedin, icon: <LinkedinMark />, blurb: "Milestones and technical learnings." },
-  { ...socials.resume, icon: <FileText size={18} strokeWidth={1.4} />, blurb: "One-page summary (PDF)." },
-];
+const CARD_INFO: Partial<Record<SocialKey, { icon: React.ReactNode; blurb: string }>> = {
+  github: { icon: <GithubMark />, blurb: "Repositories, experiments and tests." },
+  linkedin: { icon: <LinkedinMark />, blurb: "Milestones and technical learnings." },
+  kaggle: { icon: <Globe size={18} strokeWidth={1.4} />, blurb: "Competitions and notebooks." },
+  huggingface: { icon: <Globe size={18} strokeWidth={1.4} />, blurb: "Models, datasets and demos." },
+  x: { icon: <Globe size={18} strokeWidth={1.4} />, blurb: "Updates and learnings." },
+  resume: { icon: <FileText size={18} strokeWidth={1.4} />, blurb: "One-page summary (PDF)." },
+};
+
+// Only links that exist (placeholders are filtered out in site.ts); email has its own block.
+const cards = socialList.filter((s) => s.key !== "email").map((s) => ({ ...s, ...CARD_INFO[s.key] }));
 
 export default function ContactPage() {
   return (
@@ -44,14 +51,15 @@ export default function ContactPage() {
         index="Contact"
         label="Let's build something real"
         descriptor="Internships · research · roles"
+        compact
         title={
           <>
-            Something great
+            Have an interesting problem?
             <br />
-            starts with <em>a hello.</em>
+            <em>Let&apos;s talk.</em>
           </>
         }
-        intro="Machine learning engineering, data science, quantitative research, or challenging technical collaborations—if our interests overlap, I'd love to hear from you."
+        intro="Whether it's a Machine Learning internship, research collaboration, technical discussion or an interesting project, I'd love to connect. I'm always open to exchanging ideas, learning from others and exploring opportunities to build something meaningful."
       />
 
       <div className={styles.page}>
@@ -78,6 +86,21 @@ export default function ContactPage() {
               </li>
             ))}
           </ul>
+
+          <dl className={styles.availability}>
+            <div>
+              <dt>Looking for</dt>
+              <dd>{profile.seeking}</dd>
+            </div>
+            <div>
+              <dt>Location</dt>
+              <dd>{profile.relocation}</dd>
+            </div>
+            <div>
+              <dt>Graduation</dt>
+              <dd>{profile.graduation}</dd>
+            </div>
+          </dl>
         </section>
 
         <section className={styles.formSection} aria-labelledby="form-title">

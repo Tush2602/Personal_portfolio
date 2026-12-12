@@ -19,20 +19,21 @@ export function PersonSection() {
 
           <Reveal className={styles.right} delay={120}>
             <h2 id="person-title" className={styles.thesis}>
-              Mathematics is
-              <br />
-              the starting point.
-              <br />
-              <em>Systems are the point.</em>
+              {profile.thesis.slice(0, -1).map((line) => (
+                <span key={line} className={styles.thesisLine}>
+                  {line}
+                </span>
+              ))}
+              <em className={styles.thesisLine}>{profile.thesis[profile.thesis.length - 1]}</em>
             </h2>
             <p className={styles.lead}>{profile.leadLine}</p>
             <p className={styles.bio}>{profile.bio}</p>
             <ArrowLink href="/about">Read my story</ArrowLink>
 
             <ul className={`${s.tags} ${styles.tags}`}>
-              <li>Mathematical rigor.</li>
-              <li>First-principles ML.</li>
-              <li>Production mindset.</li>
+              {profile.valueTags.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
             </ul>
           </Reveal>
         </div>

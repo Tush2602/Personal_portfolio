@@ -1,4 +1,4 @@
-import { foundationTimeline, profile } from "@/data/profile";
+import { foundationTimeline, profile, recognition } from "@/data/profile";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { PerspectiveSwitcher } from "@/components/ui/PerspectiveSwitcher";
 import { ArrowLink } from "@/components/ui/ArrowLink";
@@ -31,14 +31,17 @@ export function FoundationsSection() {
               05<span className={s.accent}>+</span>
             </p>
             <p className={styles.cellLabel}>Core technical domains</p>
-            <p className={styles.cellCaption}>Programming, Classical ML, Deep Learning, Time Series, Deployment</p>
+            <p className={styles.cellCaption}>ML &amp; DL, NLP, Time Series, Quantitative Modelling, Production ML</p>
           </div>
           <div className={s.stripCell}>
             <p className={s.stat}>
               EE<span className={s.accent}>→AI</span>
             </p>
             <p className={styles.cellLabel}>Cross-disciplinary edge</p>
-            <p className={styles.cellCaption}>Electrical Engineering systems thinking applied to ML &amp; Quant</p>
+            <p className={styles.cellCaption}>
+              Applying mathematical and engineering fundamentals to intelligent systems, energy analytics and
+              predictive modelling
+            </p>
           </div>
           <div className={`${s.stripCell} ${styles.quoteCell}`}>
             <p className={styles.quoteEyebrow}>The common thread</p>
@@ -46,9 +49,9 @@ export function FoundationsSection() {
               <p>
                 Understand it deeply.
                 <br />
-                Model it cleanly.
+                Model it rigorously.
                 <br />
-                <em>Ship it reliably.</em>
+                <em>Build it reliably.</em>
               </p>
             </blockquote>
           </div>
@@ -65,9 +68,9 @@ export function FoundationsSection() {
             </h3>
             <p className={s.text}>
               In {profile.startYear}, a {profile.jeeMainPercentile} percentile in JEE Main led to {profile.institution}{" "}
-              and a {profile.degree}. Circuits, signals and systems built the engineering habit of modelling things
-              before trusting them—alongside it, self-driven work in machine learning, deep learning and quantitative
-              modelling turned that habit toward intelligent software.
+              and a {profile.degree}, now alongside a {profile.minor}. Coursework in probability, statistics, linear
+              algebra and optimization grounds the work; self-driven projects in machine learning, deep learning and
+              forecasting turn it into working systems.
             </p>
             <ArrowLink href="/about">Read full background</ArrowLink>
           </Reveal>
@@ -83,6 +86,20 @@ export function FoundationsSection() {
             ))}
           </Reveal>
         </div>
+
+        {/* ---- Recognition ---------------------------------------------------- */}
+        <Reveal className={styles.recognition}>
+          <p className={s.eyebrow}>Recognition</p>
+          <ul className={styles.recList}>
+            {recognition.map((r) => (
+              <li key={r.title} className={styles.recRow}>
+                <span className={styles.recYear}>{r.year}</span>
+                <span className={styles.recTitle}>{r.title}</span>
+                <span className={styles.recDetail}>{r.detail}</span>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
 
         {/* ---- Part C — how the disciplines connect -------------------------- */}
         <Reveal className={styles.connect}>
@@ -105,13 +122,13 @@ export function FoundationsSection() {
           </div>
           <div className={s.stripCell}>
             <p className={styles.pillarValue}>
-              Python <span className={s.accent}>/</span> C++
+              Python <span className={s.accent}>/</span> SQL
             </p>
-            <p className={styles.cellCaption}>Primary languages alongside SQL &amp; JS fundamentals</p>
+            <p className={styles.cellCaption}>Primary languages for modelling, data and analysis</p>
           </div>
           <div className={s.stripCell}>
             <p className={styles.pillarValue}>
-              PyTorch <span className={s.accent}>&amp;</span> Sklearn
+              PyTorch <span className={s.accent}>&amp;</span> Scikit-learn
             </p>
             <p className={styles.cellCaption}>Deep learning, tabular ML, forecasting &amp; MLOps</p>
           </div>

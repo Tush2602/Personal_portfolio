@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { getProject, projects } from "@/data/projects";
-import { siteConfig } from "@/data/site";
+import { getProject, projects, type Project } from "@/data/projects";
+import { siteConfig, socials } from "@/data/site";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ProjectFrame } from "@/components/ui/ProjectFrame";
 import { NextChapterSection } from "@/components/sections/NextChapterSection";
@@ -52,7 +52,15 @@ export default async function CaseStudyPage({ params }: Params) {
     author: { "@type": "Person", name: siteConfig.name },
     url: `${siteConfig.url}/work/${project.slug}`,
     keywords: project.stack.join(", "),
+    ...(project.period ? { temporalCoverage: project.period } : {}),
   };
+
+  const facts = [
+    { label: "Category", value: project.category },
+    { label: "Timeline", value: project.period },
+    { label: "Role", value: project.role },
+    { label: "Status", value: project.status },
+  ].filter((f): f is { label: string; value: string } => Boolean(f.value));
 
   return (
     <>
@@ -69,50 +77,96 @@ export default async function CaseStudyPage({ params }: Params) {
           <h1 className={styles.title}>{project.title}</h1>
           <p className={styles.lede}>{project.description}</p>
 
-          <dl className={styles.facts}>
-            <div>
-              <dt>Category</dt>
-              <dd>{project.category}</dd>
-            </div>
-            <div>
-              <dt>Stack</dt>
-              <dd>{project.stack.join(" · ")}</dd>
-            </div>
-            <div>
-              <dt>Links</dt>
-              <dd className={styles.linkButtons}>
-                <ProjectLinkButton href={project.links.github} label="GitHub repository" />
-                <ProjectLinkButton href={project.links.demo} label="Live demo" />
-              </dd>
-            </div>
+          <dl className={styles.facts} style={{ ["--cols" as string]: facts.length }}>
+            {facts.map((f) => (
+              <div key={f.label}>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
           </dl>
+
+          <ProjectLinks project={project} />
         </header>
 
         <div className={styles.visual}>
           <ProjectFrame project={project} sizes="(max-width: 1320px) 100vw, 1320px" />
         </div>
 
-        <CaseSection index="01" title="Context" descriptor="Why this exists" paragraphs={project.context} />
-        <CaseSection
-          index="02"
-          title="Architecture & approach"
-          descriptor="How it works"
-          paragraphs={project.approach}
-        />
-
-        <section className={styles.section} aria-labelledby="stack-title">
-          <SectionHeader index="03" title="Stack & engineering practice" descriptor="How it was built" />
+        {/* 01 — Problem & data */}
+        <section className={styles.section} aria-labelledby="case-problem">
+          <SectionHeader index="01" title="Problem & data" descriptor="Why this exists" />
           <div className={styles.sectionGrid}>
-            <h2 id="stack-title" className={styles.sectionTitle}>
-              Built to be <em>understood.</em>
+            <h2 id="case-problem" className={styles.sectionTitle}>
+              The <em>problem.</em>
             </h2>
             <div className={styles.sectionBody}>
-              <p className={styles.stackStrip}>{project.stack.join(" · ")}</p>
-              <ul className={styles.practice}>
-                {project.practice.map((item) => (
-                  <li key={item}>{item}</li>
+              <p className={styles.problem}>{project.problem}</p>
+              {project.dataset && (
+                <div className={styles.dataset}>
+                  <p className={styles.label}>Data</p>
+                  <p>{project.dataset}</p>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* 02 — Architecture & approach */}
+        <section className={styles.section} aria-labelledby="case-approach">
+          <SectionHeader index="02" title="Architecture & approach" descriptor="How it works" />
+          <div className={styles.sectionGrid}>
+            <h2 id="case-approach" className={styles.sectionTitle}>
+              How it <em>works.</em>
+            </h2>
+            <ol className={styles.steps}>
+              {project.approach.map((step, n) => (
+                <li key={step}>
+                  <span className={styles.stepNo}>{String(n + 1).padStart(2, "0")}</span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* 03 — Results */}
+        {project.results.length > 0 && (
+          <section className={styles.section} aria-labelledby="case-results">
+            <SectionHeader index="03" title="Results" descriptor="Measured, not estimated" />
+            <h2 id="case-results" className="sr-only">
+              Results
+            </h2>
+            <dl className={styles.results}>
+              {project.results.map((r) => (
+                <div key={r.label} className={styles.result}>
+                  <dt className={styles.resultLabel}>{r.label}</dt>
+                  <dd className={styles.resultValue}>{r.value}</dd>
+                </div>
+              ))}
+            </dl>
+            {project.resultsNote && <p className={styles.resultsNote}>{project.resultsNote}</p>}
+          </section>
+        )}
+
+        {/* 04 — Stack */}
+        <section className={styles.section} aria-labelledby="case-stack">
+          <SectionHeader
+            index={project.results.length > 0 ? "04" : "03"}
+            title="Stack & ownership"
+            descriptor="How it was built"
+          />
+          <div className={styles.sectionGrid}>
+            <h2 id="case-stack" className={styles.sectionTitle}>
+              Built with <em>care.</em>
+            </h2>
+            <div className={styles.sectionBody}>
+              <ul className={styles.chips}>
+                {project.stack.map((t) => (
+                  <li key={t}>{t}</li>
                 ))}
               </ul>
+              <p>{project.role}</p>
             </div>
           </div>
         </section>
@@ -131,47 +185,24 @@ export default async function CaseStudyPage({ params }: Params) {
   );
 }
 
-function CaseSection({
-  index,
-  title,
-  descriptor,
-  paragraphs,
-}: {
-  index: string;
-  title: string;
-  descriptor: string;
-  paragraphs: string[];
-}) {
-  const id = `case-${index}`;
+/** Real links as buttons; until URLs exist, a note and/or the GitHub profile. */
+function ProjectLinks({ project }: { project: Project }) {
+  const real = project.links.filter((l): l is { label: string; href: string } => Boolean(l.href));
   return (
-    <section className={styles.section} aria-labelledby={id}>
-      <SectionHeader index={index} title={title} descriptor={descriptor} />
-      <div className={styles.sectionGrid}>
-        <h2 id={id} className={styles.sectionTitle}>
-          {title}
-        </h2>
-        <div className={styles.sectionBody}>
-          {paragraphs.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/** EDITABLE PLACEHOLDER links live in projects.ts → `links`. */
-function ProjectLinkButton({ href, label }: { href: string | null; label: string }) {
-  if (!href) {
-    return (
-      <span className={styles.linkPending} title="Add this URL in src/data/projects.ts">
-        {label} — coming soon
-      </span>
-    );
-  }
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={styles.linkButton}>
-      {label} <ArrowUpRight size={14} strokeWidth={1.6} aria-hidden="true" />
-    </a>
+    <div className={styles.linkRow}>
+      {real.map((l) => (
+        <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className={styles.linkButton}>
+          {l.label} <ArrowUpRight size={14} strokeWidth={1.6} aria-hidden="true" />
+        </a>
+      ))}
+      {real.length === 0 && (
+        <>
+          {project.linkNote && <p className={styles.linkNote}>{project.linkNote}</p>}
+          <a href={socials.github.href} target="_blank" rel="noopener noreferrer" className={styles.linkButton}>
+            More on GitHub <ArrowUpRight size={14} strokeWidth={1.6} aria-hidden="true" />
+          </a>
+        </>
+      )}
+    </div>
   );
 }

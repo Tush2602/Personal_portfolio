@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowUpRight, Sigma, Workflow } from "lucide-react";
-import { careerTargets } from "@/data/profile";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import s from "./shared.module.scss";
@@ -29,9 +28,6 @@ const rows = [
 ];
 
 export function DirectionSection() {
-  // Role list for the paragraph, phrased naturally from verified targets.
-  const roles = careerTargets.filter((r) => r !== "Research-oriented ML roles");
-
   return (
     <section id="direction" className={s.section} aria-labelledby="direction-title">
       <div className={s.container}>
@@ -50,9 +46,9 @@ export function DirectionSection() {
         <div className={styles.scrim} aria-hidden="true" />
         <div className={`${s.container} ${styles.bannerInner}`}>
           <h2 id="direction-title" className={styles.bannerTitle}>
-            Understand deeply.
+            Building intelligent systems.
             <br />
-            <em>Build independently.</em>
+            <em>Open to meaningful opportunities.</em>
           </h2>
           <Link href="/contact" className={styles.pill}>
             Get in touch <ArrowUpRight size={15} strokeWidth={1.6} aria-hidden="true" />
@@ -70,15 +66,17 @@ export function DirectionSection() {
             <em>Where technical depth matters.</em>
           </h3>
           <p className={s.text}>
-            Looking toward roles as a {roles.slice(0, -1).join(", ")}, or in {roles[roles.length - 1]}—teams where
-            models are expected to be understood, evaluated honestly and engineered to run reliably, not just
-            demoed.
+            I&apos;m actively seeking opportunities in Machine Learning Engineering, Data Science and Applied ML where I
+            can work on real-world problems, develop predictive models and build intelligent systems. I&apos;m
+            particularly interested in roles involving machine learning, deep learning, statistical modelling and
+            end-to-end ML engineering. I&apos;m open to internships, research collaborations and opportunities to learn
+            from and contribute to strong engineering teams.
           </p>
           <ul className={s.tags}>
             <li>ML Engineering</li>
             <li>Data Science</li>
-            <li>Applied AI</li>
-            <li>Quant Research</li>
+            <li>Applied ML</li>
+            <li>Deep Learning</li>
           </ul>
         </Reveal>
 

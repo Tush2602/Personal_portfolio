@@ -1,24 +1,27 @@
 /**
- * CORE PROJECTS — 5 verified builds.
+ * CORE PROJECTS — from Tushar's questionnaire answers (Dec 2026).
  *
- * Verified: titles, categories and one-line descriptions (from Tushar's profile).
- * EDITABLE PLACEHOLDER: `links`, `screenshot`, and anything flagged `VERIFY`.
- * The case-study paragraphs only restate the verified scope; expand them with
- * real specifics (datasets, metrics, decisions) — never invent numbers.
+ * PENDING items are marked: project links (URLs not supplied yet) and
+ * screenshots (null → the built-in diagram is shown).
  */
 
 export type ProjectCategory =
-  | "MLOps & Monitoring"
   | "Recommendation Systems"
-  | "Quantitative Finance"
-  | "Computer Vision & ML"
-  | "Data Analysis & Prediction";
+  | "Time Series Forecasting & MLOps"
+  | "Production ML & MLOps"
+  | "Deep Learning"
+  | "Deep Learning & NLP";
 
-export type PreviewKind = "pipeline" | "recommender" | "volatility" | "vision" | "ranking";
+export type PreviewKind = "pipeline" | "recommender" | "volatility" | "spiral" | "transformer";
 
-export interface ProjectLinks {
-  github: string | null; // EDITABLE PLACEHOLDER
-  demo: string | null; // EDITABLE PLACEHOLDER
+export interface ProjectLink {
+  label: string;
+  href: string | null; // null = URL not supplied yet → button hidden
+}
+
+export interface ProjectResult {
+  value: string;
+  label: string;
 }
 
 export interface Project {
@@ -32,159 +35,231 @@ export interface Project {
   /** Archive filter group */
   group: "ML & NLP" | "Data & Quant" | "Systems";
   description: string;
-  /** Browser-chrome label on the featured preview frame */
+  /** One mono line of key evidence shown on cards */
+  highlight?: string;
+  /** Label on the browser-style preview frame */
   previewLabel: string;
   previewKind: PreviewKind;
-  /** Path under /public. null → render the built-in SVG/HTML preview. */
-  screenshot: string | null; // EDITABLE PLACEHOLDER
-  /** VERIFY: confirm the exact libraries used before publishing. */
+  /** Path under /public. null → render the built-in SVG preview. */
+  screenshot: string | null;
   stack: string[];
-  context: string[];
+  problem: string;
+  dataset?: string;
+  /** Ordered steps — rendered as a numbered list */
   approach: string[];
-  practice: string[];
-  links: ProjectLinks;
-  featured?: boolean;
+  results: ProjectResult[];
+  resultsNote?: string;
+  role: string;
+  period?: string;
+  status?: string;
+  links: ProjectLink[];
+  /** Shown when there are no links yet */
+  linkNote?: string;
 }
 
 export const projects: Project[] = [
   {
-    slug: "production-ml-pipeline",
-    index: "01",
-    title: "Production ML Pipeline with Drift Monitoring & Auto-Retraining",
-    shortTitle: "Production ML Pipeline",
-    eyebrow: "Production ML & MLOps",
-    category: "MLOps & Monitoring",
-    group: "Systems",
-    description:
-      "End-to-end machine learning pipeline covering data preprocessing, systematic model experimentation, live drift detection, and automated retraining concepts.",
-    previewLabel: "pipeline.mlflow.local",
-    previewKind: "pipeline",
-    screenshot: null, // EDITABLE PLACEHOLDER e.g. "/images/projects/pipeline.png"
-    stack: ["Python", "Scikit-learn", "MLflow", "FastAPI", "Docker"], // VERIFY
-    context: [
-      "Most ML work stops at a notebook score. This project treats the model as one component of a system that has to keep working after the data starts to change.",
-      "The goal was to build the full loop end to end: preprocessing, experimentation, serving, and the monitoring that decides when a model is no longer trustworthy.",
-    ],
-    approach: [
-      "Data preprocessing is separated into reusable, versioned steps so training and inference apply exactly the same transformations.",
-      "Model experimentation is run systematically, with runs and parameters tracked so candidates can be compared on equal terms.",
-      "Live drift detection compares incoming data against the training distribution, and an automated retraining path is triggered when drift is flagged.",
-    ],
-    practice: [
-      "Modular pipeline stages instead of a single script.",
-      "Experiment tracking for reproducibility.",
-      "Containerized serving so the same artifact runs locally and in deployment.",
-    ],
-    links: { github: null, demo: null }, // EDITABLE PLACEHOLDER
-    featured: true,
-  },
-  {
     slug: "cinemate",
-    index: "02",
-    title: "CineMate — Movie Recommendation System",
-    shortTitle: "CineMate",
+    index: "01",
+    title: "CineMate V2 — Hybrid Movie Recommendation System",
+    shortTitle: "CineMate V2",
     eyebrow: "Recommendation Systems",
     category: "Recommendation Systems",
     group: "ML & NLP",
     description:
-      "Hybrid movie discovery engine combining MovieLens ratings data and TMDB API metadata with tailored recommendation logic.",
-    previewLabel: "cinemate.app",
+      "Hybrid movie recommendation engine combining Two-Tower Neural Collaborative Filtering with DistilBERT content embeddings to deliver personalized recommendations while addressing popularity bias.",
+    highlight: "NDCG@10 0.1203 · +79.9% vs SVD · coverage 0.63% → 17.92%",
+    previewLabel: "cinemate-v2 · two-tower",
     previewKind: "recommender",
-    screenshot: null, // EDITABLE PLACEHOLDER
-    stack: ["Python", "Pandas", "Scikit-learn", "TMDB API", "Streamlit"], // VERIFY
-    context: [
-      "Ratings alone tell you what people liked; metadata tells you why two films are similar. CineMate combines both signals into a single discovery experience.",
-    ],
+    screenshot: null, // PENDING — recommendation interface with personalized results and posters
+    stack: ["Python", "PyTorch", "DistilBERT", "Hugging Face Transformers", "FastAPI", "Streamlit", "SQLite", "Docker"],
+    problem:
+      "Traditional recommendation systems often over-recommend popular titles and provide limited exposure to less-discovered movies.",
+    dataset: "MovieLens 25M — 173,134 users, 27,766 movies and approximately 25.9 million training ratings.",
     approach: [
-      "User–item interactions come from the MovieLens ratings data.",
-      "Film metadata is pulled from the TMDB API to enrich each title beyond its ID.",
-      "Recommendation logic blends collaborative and content signals in a hybrid ranking.",
+      "Process MovieLens ratings and movie metadata.",
+      "Build collaborative-filtering and content towers.",
+      "Generate DistilBERT embeddings.",
+      "Fuse the learned representations using a Two-Tower architecture.",
+      "Train with BPR loss and popularity-aware negative sampling.",
+      "Evaluate recommendation quality and catalogue coverage.",
     ],
-    practice: [
-      "Separation between data ingestion, feature preparation and ranking logic.",
-      "External API access isolated behind its own module.",
+    results: [
+      { value: "0.1203", label: "NDCG@10" },
+      { value: "+79.9%", label: "vs SVD baseline" },
+      { value: "17.92%", label: "Catalogue coverage, up from 0.63% with content-similar tail injection" },
     ],
-    links: { github: null, demo: null }, // EDITABLE PLACEHOLDER
+    role: "Individual project — model development, experimentation and deployment.",
+    period: "March 2026 – May 2026",
+    status: "Deployed",
+    links: [
+      { label: "GitHub repository", href: null }, // PENDING URL
+      { label: "Live demo", href: null }, // PENDING URL
+    ],
   },
   {
     slug: "volwatch",
-    index: "03",
-    title: "VolWatch — Financial Volatility Analysis",
+    index: "02",
+    title: "VolWatch — Self-Monitoring NIFTY 50 Volatility Forecasting Pipeline",
     shortTitle: "VolWatch",
-    eyebrow: "Quantitative Finance",
-    category: "Quantitative Finance",
+    eyebrow: "Time Series Forecasting & MLOps",
+    category: "Time Series Forecasting & MLOps",
     group: "Data & Quant",
     description:
-      "Modular financial analytics system featuring market data ingestion, Parkinson volatility estimation, feature engineering, and automated testing.",
-    previewLabel: "volwatch.local",
+      "End-to-end volatility forecasting system for NIFTY 50, combining financial data ingestion, model benchmarking, experiment tracking, performance monitoring and automated model retraining decisions.",
+    highlight: "RMSE 6.473 vs 7.632 baseline · 1,679 trading days · 94 tests",
+    previewLabel: "volwatch · nifty 50",
     previewKind: "volatility",
-    screenshot: null, // EDITABLE PLACEHOLDER
-    stack: ["Python", "Pandas", "NumPy", "pytest"], // VERIFY
-    context: [
-      "Volatility is the quantity most market models depend on and the one most often estimated carelessly. VolWatch is a modular system for measuring it properly.",
+    screenshot: null, // PENDING — Streamlit dashboard with forecasts and model comparisons
+    stack: [
+      "Python",
+      "Pandas",
+      "NumPy",
+      "SciPy",
+      "XGBoost",
+      "PyTorch",
+      "MLflow",
+      "Prefect",
+      "FastAPI",
+      "Docker",
+      "PostgreSQL",
+      "Streamlit",
+      "Plotly",
+      "pytest",
     ],
+    problem:
+      "Forecast next-session market volatility reliably while maintaining data quality, preventing leakage and avoiding unnecessary model retraining.",
+    dataset: "Yahoo Finance — NIFTY 50 and India VIX historical market data.",
     approach: [
-      "A market data ingestion layer fetches and normalizes price series.",
-      "Volatility is estimated with the Parkinson range-based estimator, which uses each period's high and low rather than closes alone.",
-      "Engineered features are built on top of the estimates for downstream analysis.",
+      "Ingest and validate NIFTY 50 and India VIX data.",
+      "Estimate Parkinson volatility and engineer lagged and rolling features.",
+      "Benchmark persistence, EWMA, GARCH, XGBoost and LSTM.",
+      "Track experiments and model versions using MLflow.",
+      "Orchestrate the nightly pipeline using Prefect.",
+      "Monitor model performance and promote challengers only when they outperform the champion.",
     ],
-    practice: [
-      "Modular architecture: ingestion, estimation and features are independent components.",
-      "Automated tests cover the analytical core.",
+    results: [
+      { value: "6.473", label: "XGBoost RMSE, vs 7.632 for the persistence baseline" },
+      { value: "~15%", label: "Lower error than the persistence baseline" },
+      { value: "1,679", label: "Trading days tested" },
+      { value: "94", label: "Automated tests" },
     ],
-    links: { github: null, demo: null }, // EDITABLE PLACEHOLDER
+    role: "Individual project — end-to-end system development.",
+    period: "October 2026 – November 2026",
+    status: "Deployed API and dashboard; nightly orchestration currently runs locally.",
+    links: [
+      { label: "GitHub repository", href: null }, // PENDING URL
+      { label: "Dashboard", href: null }, // PENDING URL
+      { label: "API documentation", href: null }, // PENDING URL
+    ],
   },
   {
-    slug: "smart-traffic-system",
+    slug: "production-ml-pipeline",
+    index: "03",
+    title: "Production ML Pipeline with Drift Monitoring & Auto-Retraining",
+    shortTitle: "Production ML Pipeline",
+    eyebrow: "Production ML & MLOps",
+    category: "Production ML & MLOps",
+    group: "Systems",
+    description:
+      "End-to-end customer churn prediction system integrating model training, statistical drift detection, automated retraining and Dockerized FastAPI deployment.",
+    highlight: "ROC-AUC 0.84 · 90.1% recall · KS-test drift detection",
+    previewLabel: "churn-pipeline · fastapi",
+    previewKind: "pipeline",
+    screenshot: null, // PENDING — pipeline architecture diagram from the repository
+    stack: ["Python", "Scikit-learn", "Pandas", "NumPy", "SciPy", "FastAPI", "Pydantic", "Docker", "Render"],
+    problem:
+      "Predict customer churn and identify changes in incoming data that may affect model reliability.",
+    dataset: "Telco Customer Churn dataset — approximately 7,000 customer records.",
+    approach: [
+      "Data ingestion and validation.",
+      "Numerical scaling and categorical encoding.",
+      "Logistic Regression training and evaluation.",
+      "KS-test-based feature drift detection.",
+      "Retraining trigger and model replacement workflow.",
+      "Stateless FastAPI inference service.",
+    ],
+    results: [
+      { value: "0.84", label: "ROC-AUC" },
+      { value: "90.1%", label: "Recall on churners" },
+      { value: "~27%", label: "Churn prevalence in the data" },
+    ],
+    role: "Individual project — end-to-end development.",
+    period: "December 2025 – February 2026",
+    status: "Deployed",
+    links: [
+      { label: "GitHub repository", href: null }, // PENDING URL
+      { label: "Live API documentation", href: null }, // PENDING URL
+    ],
+  },
+  {
+    slug: "spiralnet",
     index: "04",
-    title: "Smart Traffic & Emergency System",
-    shortTitle: "Smart Traffic",
-    eyebrow: "Computer Vision & ML",
-    category: "Computer Vision & ML",
+    title: "SpiralNet — Neural Network from Scratch",
+    shortTitle: "SpiralNet",
+    eyebrow: "Deep Learning",
+    category: "Deep Learning",
     group: "ML & NLP",
     description:
-      "Computer vision and machine learning system for traffic monitoring with emergency-aware handling.",
-    previewLabel: "traffic.vision",
-    previewKind: "vision",
-    screenshot: null, // EDITABLE PLACEHOLDER
-    stack: ["Python", "OpenCV", "PyTorch"], // VERIFY
-    context: [
-      "Applies computer vision and machine learning to road traffic, with dedicated handling for emergency situations.",
-      // EDITABLE PLACEHOLDER — add the problem statement, data source and setting.
-    ],
+      "A neural network implemented from scratch using NumPy, including forward propagation, backpropagation and gradient descent for non-linearly separable classification.",
+    highlight: "NumPy only · gradient-checked backprop",
+    previewLabel: "spiralnet · numpy",
+    previewKind: "spiral",
+    screenshot: null, // PENDING — decision boundary comparison and training loss plots
+    stack: ["Python", "NumPy", "Matplotlib"],
+    problem:
+      "Demonstrate why linear models struggle with non-linearly separable data and how neural networks learn complex decision boundaries.",
+    dataset: "Synthetic non-linearly separable spiral dataset.",
     approach: [
-      "Vision models process traffic imagery; ML logic turns detections into decisions.",
-      // EDITABLE PLACEHOLDER — describe the detection model, signal logic and evaluation.
+      "Implement forward propagation.",
+      "Apply ReLU and sigmoid activations.",
+      "Calculate binary cross-entropy loss.",
+      "Implement backpropagation and full-batch gradient descent.",
+      "Verify gradients using numerical gradient checking.",
+      "Compare logistic regression and neural network decision boundaries.",
     ],
-    practice: [
-      "Separation between perception (vision) and decision logic.",
-    ],
-    links: { github: null, demo: null }, // EDITABLE PLACEHOLDER
+    results: [{ value: "~52%", label: "Logistic regression test accuracy — the linear baseline the network is built to beat" }],
+    resultsNote: "The deep network performs substantially better on the same split.",
+    role: "Individual project.",
+    status: "Ongoing",
+    links: [],
+    linkNote: "Repository goes public once the project is complete.",
   },
   {
-    slug: "josaa-predictor",
+    slug: "akharformer",
     index: "05",
-    title: "JOSAA Predictor",
-    shortTitle: "JOSAA Predictor",
-    eyebrow: "Data Analysis & Prediction",
-    category: "Data Analysis & Prediction",
-    group: "Data & Quant",
+    title: "AkharFormer — English-to-Hindi Neural Machine Translation",
+    shortTitle: "AkharFormer",
+    eyebrow: "Deep Learning & NLP",
+    category: "Deep Learning & NLP",
+    group: "ML & NLP",
     description:
-      "Ranking and admission analysis tool that helps estimate likely JoSAA counselling outcomes from historical data.",
-    previewLabel: "josaa.predict",
-    previewKind: "ranking",
-    screenshot: null, // EDITABLE PLACEHOLDER
-    stack: ["Python", "Pandas", "NumPy"], // VERIFY
-    context: [
-      "JoSAA counselling decisions depend on how ranks have mapped to admissions in past rounds. This project analyses that relationship.",
-    ],
+      "Transformer encoder-decoder architecture implemented from scratch in PyTorch for English-to-Hindi translation, without using the pre-built nn.Transformer module.",
+    highlight: "From scratch · 6 layers · 8 heads · d_model 512",
+    previewLabel: "akharformer · en → hi",
+    previewKind: "transformer",
+    screenshot: null, // PENDING — architecture diagram or TensorBoard loss curves
+    stack: ["Python", "PyTorch", "Hugging Face Datasets", "Tokenizers", "TensorBoard", "tqdm"],
+    problem:
+      "Explore neural machine translation by implementing and training the core Transformer architecture rather than relying on pre-built implementations.",
+    dataset: "IIT Bombay English–Hindi Parallel Corpus (cfilt/iitb-english-hindi) — approximately 1.6 million sentence pairs.",
     approach: [
-      "Historical ranking and admission data is cleaned and analysed.",
-      "Prediction logic estimates likely institute/branch outcomes for a given rank.",
-      // EDITABLE PLACEHOLDER — add data years, method and interface details.
+      "Build custom input embeddings and sinusoidal positional encoding.",
+      "Implement multi-head self-attention and cross-attention.",
+      "Construct the encoder and decoder stacks.",
+      "Train custom word-level tokenizers.",
+      "Train with Adam and cross-entropy with label smoothing.",
+      "Validate using greedy decoding and checkpointing.",
     ],
-    practice: ["Reproducible data analysis with clear assumptions."],
-    links: { github: null, demo: null }, // EDITABLE PLACEHOLDER
+    results: [
+      { value: "6", label: "Encoder / decoder layers" },
+      { value: "8", label: "Attention heads" },
+      { value: "512", label: "d_model (d_ff 2048)" },
+      { value: "~1.6M", label: "Training sentence pairs" },
+    ],
+    role: "Individual project.",
+    period: "August 2026",
+    links: [{ label: "GitHub repository", href: null }], // PENDING URL
   },
 ];
 

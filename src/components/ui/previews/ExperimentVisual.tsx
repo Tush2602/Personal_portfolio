@@ -20,21 +20,6 @@ export function ExperimentVisual({ kind }: { kind: Kind }) {
 
 function render(kind: Kind) {
   switch (kind) {
-    case "text": {
-      const rnd = seeded(3);
-      return Array.from({ length: 9 }).map((_, i) => {
-        const w = 180 + rnd() * 300;
-        const flag = i === 2 || i === 6;
-        return (
-          <g key={i}>
-            <rect x={60} y={58 + i * 28} width={w} height={8} fill={flag ? C.accent : "rgba(244,243,238,0.14)"} />
-            <text x={560} y={66 + i * 28} fill={flag ? C.accent : C.muted} fontFamily={MONO} fontSize={10} textAnchor="end">
-              {flag ? "FLAG" : "OK"}
-            </text>
-          </g>
-        );
-      });
-    }
     case "clusters": {
       const rnd = seeded(9);
       const centers: [number, number, string][] = [
@@ -72,36 +57,69 @@ function render(kind: Kind) {
           <line x1={380} y1={40} x2={380} y2={320} stroke={C.lineMid} strokeDasharray="2 5" />
         </>
       );
-    case "embeddings": {
-      const rnd = seeded(31);
-      return Array.from({ length: 14 }).flatMap((_, r) =>
-        Array.from({ length: 26 }).map((__, c) => {
-          const v = rnd();
-          return (
-            <rect
-              key={`${r}-${c}`}
-              x={50 + c * 21}
-              y={36 + r * 21}
-              width={16}
-              height={16}
-              fill={v > 0.86 ? C.accent : `rgba(244,243,238,${(v * 0.22).toFixed(3)})`}
-            />
-          );
-        }),
-      );
-    }
-    case "market": {
-      const rnd = seeded(44);
+    case "agents": {
+      const nodes: [number, number, string][] = [
+        [110, 180, "PLANNER"],
+        [290, 100, "RESEARCH"],
+        [290, 260, "WRITER"],
+        [470, 180, "REVIEW"],
+      ];
       return (
         <>
-          {Array.from({ length: 40 }).map((_, i) => {
-            const h = 10 + rnd() * 60;
-            return <rect key={i} x={60 + i * 13} y={300 - h} width={7} height={h} fill={i % 7 === 0 ? C.accent : "rgba(244,243,238,0.16)"} />;
-          })}
-          <polyline points={walk(19, 40, 63, 570, 130, 50)} fill="none" stroke={C.gold} strokeWidth={1.3} />
-          <text x={60} y={46} fill={C.muted} fontFamily={MONO} fontSize={10} letterSpacing={2}>
-            SANDBOX
+          <path d="M150 180 L250 108 M150 180 L250 252 M330 108 L430 172 M330 252 L430 188 M290 122 L290 238" stroke={C.lineMid} fill="none" />
+          <path d="M510 180 C 560 180, 560 300, 330 268" stroke={C.accent} strokeDasharray="4 4" fill="none" />
+          {nodes.map(([x, y, label], i) => (
+            <g key={label}>
+              <rect x={x - 46} y={y - 20} width={92} height={40} rx={3} fill={C.panel} stroke={i === 3 ? C.accent : C.lineMid} />
+              <text x={x} y={y + 4} textAnchor="middle" fill={C.text} fontFamily={MONO} fontSize={10} letterSpacing={1.4}>
+                {label}
+              </text>
+            </g>
+          ))}
+        </>
+      );
+    }
+    case "chat":
+      return (
+        <>
+          {[
+            [70, 60, 300, false],
+            [270, 118, 300, true],
+            [70, 176, 240, false],
+            [330, 234, 240, true],
+          ].map(([x, y, w, me], i) => (
+            <g key={i}>
+              <rect x={x as number} y={y as number} width={w as number} height={42} rx={14} fill={me ? "rgba(232,93,42,0.16)" : C.panel} stroke={me ? C.accent : C.lineMid} />
+              <rect x={(x as number) + 18} y={(y as number) + 14} width={(w as number) * 0.55} height={5} fill={me ? C.accent : C.muted} />
+              <rect x={(x as number) + 18} y={(y as number) + 24} width={(w as number) * 0.35} height={4} fill={C.line} />
+            </g>
+          ))}
+          <circle cx={92} cy={312} r={4} fill={C.body} />
+          <circle cx={108} cy={312} r={4} fill={C.body} opacity={0.6} />
+          <circle cx={124} cy={312} r={4} fill={C.body} opacity={0.3} />
+        </>
+      );
+    case "cnn": {
+      const labels = ["DOG", "CAT", "PERSON"];
+      return (
+        <>
+          {[0, 1, 2, 3].map((i) => (
+            <rect key={i} x={70 + i * 18} y={90 + i * 14} width={150 - i * 28} height={150 - i * 28} fill="none" stroke={i === 0 ? C.text : C.lineMid} />
+          ))}
+          <text x={70} y={74} fill={C.muted} fontFamily={MONO} fontSize={10} letterSpacing={2}>
+            CONV · POOL · FC
           </text>
+          {labels.map((l, i) => {
+            const w = [70, 210, 40][i];
+            return (
+              <g key={l}>
+                <text x={360} y={128 + i * 52} fill={i === 1 ? C.accent : C.body} fontFamily={MONO} fontSize={10} letterSpacing={1.6}>
+                  {l}
+                </text>
+                <rect x={360} y={138 + i * 52} width={w} height={8} fill={i === 1 ? C.accent : "rgba(244,243,238,0.16)"} />
+              </g>
+            );
+          })}
         </>
       );
     }

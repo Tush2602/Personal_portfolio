@@ -48,7 +48,7 @@
 
 .facts {
   display: grid;
-  grid-template-columns: 1fr 1.4fr 1.4fr;
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
   width: 100%;
   margin-top: 28px;
   @include hairline-y;
@@ -87,18 +87,20 @@
   }
 }
 
-.linkButtons {
+.linkRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 6px;
 }
 
 .linkButton {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 36px;
-  padding-inline: 14px;
+  height: 38px;
+  padding-inline: 16px;
   border-radius: $radius-sharp;
   border: 1px solid $c-line-strong;
   font-size: 0.8125rem;
@@ -113,15 +115,9 @@
   }
 }
 
-.linkPending {
-  display: inline-flex;
-  align-items: center;
-  height: 36px;
-  padding-inline: 14px;
-  border: 1px dashed $c-line-mid;
-  border-radius: $radius-sharp;
-  font-size: 0.8125rem;
-  color: $c-muted;
+.linkNote {
+  @include body-text(0.875rem, $c-muted);
+  font-style: italic;
 }
 
 // ---- Visual ----------------------------------------------------------------------
@@ -160,25 +156,94 @@
   }
 }
 
-.stackStrip {
-  border-left: 2px solid $c-accent;
-  padding-left: 14px;
-  font-family: $font-mono;
-  font-size: 12px !important;
-  letter-spacing: 0.04em;
+.problem {
+  font-size: 1.25rem !important;
+  line-height: 1.5 !important;
   color: $c-text !important;
 }
 
-.practice {
+.dataset {
   display: flex;
   flex-direction: column;
+  gap: 8px;
+  padding-top: 18px;
+  @include hairline-top;
+}
+
+.label {
+  @include eyebrow(10px, $c-accent);
+}
+
+.steps {
   @include hairline-top;
 
   li {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 12px;
     padding: 16px 0;
     @include hairline-bottom;
+    font-size: 1.0313rem;
+    line-height: 1.5;
     color: $c-text;
-    font-size: 1rem;
+  }
+}
+
+.stepNo {
+  @include eyebrow(11px, $c-accent);
+  padding-top: 3px;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1px;
+  margin-top: 40px;
+  background: $c-line;
+  @include hairline-y;
+}
+
+.result {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 30px 24px 28px;
+  background: $c-bg;
+
+  @include mobile {
+    padding: 24px 0;
+  }
+}
+
+.resultValue {
+  margin: 0;
+  @include display-serif(clamp(2.6rem, 4.4vw, 4rem), 1);
+}
+
+.resultLabel {
+  @include body-text(0.875rem, $c-body);
+  line-height: 1.45;
+  max-width: 30ch;
+}
+
+.resultsNote {
+  margin-top: 18px;
+  @include body-text(0.9375rem, $c-body);
+  font-style: italic;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  li {
+    padding: 6px 12px;
+    border: 1px solid $c-line-mid;
+    border-radius: $radius-pill;
+    font-size: 0.8125rem;
+    color: $c-text;
   }
 }
 

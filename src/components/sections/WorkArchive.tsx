@@ -68,6 +68,7 @@ export function WorkArchive() {
                   </Link>
                 </h3>
                 <p className={styles.desc}>{p.description}</p>
+                {p.highlight && <p className={styles.highlight}>{p.highlight}</p>}
               </m.li>
             ))}
           </AnimatePresence>

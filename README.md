@@ -48,28 +48,17 @@ src/
 
 Search the code for `EDITABLE PLACEHOLDER` to find every item below.
 
-### Must do
+### Content status (Dec 2026)
 
-1. **`src/data/site.ts`**
-   - `url` → your real domain, e.g. `https://tusharjoshi.vercel.app` (used by sitemap, canonical URLs, OG tags, llms.txt)
-   - `socials.linkedin.href`, `socials.github.href`, `socials.email.href` → real values, and set each `placeholder: false`
-     (placeholder links are automatically hidden from JSON-LD and `/llms.txt` until you do)
-2. **Resume** → put your PDF at `public/resume/Tushar-Joshi-Resume.pdf` (or change `socials.resume.href`), set `placeholder: false`
-3. **Portrait** → `public/images/tushar-portrait.png` ✔ already added
+All copy, numbers, projects and links come from Tushar's questionnaire. Still **pending** (search the code for `PENDING`):
 
-### Should do
-
-4. **`src/data/projects.ts`** for each of the 5 projects:
-   - `links.github` / `links.demo` → URLs (buttons say "coming soon" until set)
-   - `stack` → confirm the exact libraries (marked `// VERIFY`)
-   - `context` / `approach` → expand with real specifics (data, decisions, results you can back up).
-     Smart Traffic and JOSAA have `EDITABLE PLACEHOLDER` comments where detail is needed
-   - `screenshot` → e.g. `"/images/projects/cinemate.png"` (16:10 works best); otherwise the built-in diagram shows
-5. **`src/data/experiments.ts`** → set `href` for cards 1–3; replace or delete placeholder cards 4–6
-6. **Contact form backend** (optional) → `contactFormEndpoint` in `site.ts`
-   - Formspree: create a form, paste `https://formspree.io/f/<id>` — done
-   - Without it, the form opens the visitor's email app with the message pre-filled
-7. **Direction banner photo** (optional) → `BANNER_IMAGE` in `src/components/sections/DirectionSection.tsx`
+1. **Resume PDF** → `public/resume/Tushar-Joshi-Resume.pdf`, then `socials.resume.placeholder = false` in `src/data/site.ts`
+2. **Kaggle, Hugging Face, X URLs** → `src/data/site.ts` (each is hidden until its URL is filled and `placeholder: false`)
+3. **Project links** → `links[].href` in `src/data/projects.ts` (buttons appear automatically once a URL is set; until then a "More on GitHub" button links to the profile)
+4. **Project screenshots** → `screenshot` in `src/data/projects.ts` (16:10 works best; otherwise the built-in diagram shows)
+5. **Experiment links** → `href` in `src/data/experiments.ts` (cards link to the GitHub profile until set)
+6. **Section 06 banner photo** (optional) → `BANNER_IMAGE` in `src/components/sections/DirectionSection.tsx`
+7. **Contact form backend** (optional) → `contactFormEndpoint` in `src/data/site.ts`
 
 ### Deploy on Vercel
 

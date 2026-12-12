@@ -22,7 +22,13 @@ type Field = "name" | "email" | "topic" | "message";
 type Errors = Partial<Record<Field, string>>;
 type Status = "idle" | "sending" | "sent" | "error";
 
-const TOPICS = ["Internship", "Research collaboration", "Engineering role", "Something else"];
+const TOPICS = [
+  "Internship Opportunity",
+  "Research Collaboration",
+  "Machine Learning Project",
+  "Technical Discussion",
+  "General Inquiry",
+];
 
 function validate(data: Record<Field, string>): Errors {
   const e: Errors = {};

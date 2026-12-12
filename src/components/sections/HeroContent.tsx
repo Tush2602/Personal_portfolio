@@ -62,9 +62,9 @@ export function HeroContent({ portraitSrc }: HeroContentProps) {
               +
             </span>
             <ul>
-              <li>Machine Learning</li>
-              <li>Mathematical Modelling</li>
-              <li>Production Systems</li>
+              {profile.heroFocus.map((f) => (
+                <li key={f}>{f}</li>
+              ))}
             </ul>
           </div>
         </aside>
@@ -102,9 +102,7 @@ export function HeroContent({ portraitSrc }: HeroContentProps) {
           <p className={`${styles.telemetryItem} ${styles.center}`}>
             {profile.degreeShort} · {profile.startYear} — {profile.gradYear}
           </p>
-          <p className={styles.telemetryItem}>
-            An ongoing exploration <span className={styles.accent}>+</span>
-          </p>
+          <p className={styles.telemetryItem}>{profile.heroStripRight}</p>
         </div>
       </div>
     </section>

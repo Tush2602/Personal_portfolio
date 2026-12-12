@@ -24,6 +24,7 @@ function CardMeta({ project, titleClass }: { project: Project; titleClass: strin
         </Link>
       </h3>
       <p className={styles.desc}>{project.description}</p>
+      {project.highlight && <p className={styles.highlight}>{project.highlight}</p>}
       <span className={styles.fakeLink} aria-hidden="true">
         Explore the story <ArrowUpRight size={14} strokeWidth={1.6} />
       </span>
@@ -44,8 +45,8 @@ export function WorkSection() {
             <em>This is the work.</em>
           </h2>
           <p className={s.blurb}>
-            From drift-monitored training pipelines to volatility estimators and hybrid recommenders—selected systems
-            built to explore how intelligent software works under the hood.
+            From a hybrid recommender and a self-monitoring volatility forecaster to a Transformer and a neural network
+            written from scratch—selected systems built to understand how intelligent software works under the hood.
           </p>
         </Reveal>
 

@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { profile } from "@/data/profile";
 
 // Generated at build time — no image file to maintain.
-export const alt = "Tushar Joshi — ML Engineering, Mathematical Modelling & Systems";
+export const alt = "Tushar Joshi — Machine Learning, Data Science & Production Systems";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -25,7 +25,7 @@ export default function OpengraphImage() {
       >
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 20, letterSpacing: 4, color: "#9A9890" }}>
           <div style={{ width: 10, height: 10, borderRadius: 10, background: "#E85D2A" }} />
-          ML ENGINEERING · MATHEMATICAL MODELLING · SYSTEMS
+          MACHINE LEARNING · DATA SCIENCE · PRODUCTION SYSTEMS
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 148, lineHeight: 1, letterSpacing: -4 }}>
@@ -36,7 +36,7 @@ export default function OpengraphImage() {
           </div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 20, letterSpacing: 4, color: "#5C5B57" }}>
-          <span>THE MATH. THE MODEL. THE REAL-WORLD SYSTEM.</span>
+          <span>THE DATA. THE MODEL. THE INTELLIGENCE.</span>
           <span style={{ color: "#E85D2A" }}>↗</span>
         </div>
       </div>

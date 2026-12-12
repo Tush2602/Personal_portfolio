@@ -38,11 +38,15 @@
   margin-bottom: 10px;
 }
 
+.thesisLine {
+  display: block;
+}
+
 .lead {
   font-size: 1.1875rem;
   line-height: 1.45;
   color: $c-text;
-  max-width: 34ch;
+  max-width: 46ch;
 }
 
 .bio {

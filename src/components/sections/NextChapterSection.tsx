@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { profile } from "@/data/profile";
 import { ArrowUpRight } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
@@ -15,20 +16,21 @@ export function NextChapterSection() {
         <Reveal className={`${s.body} ${styles.content}`}>
           <p className={styles.eyebrow}>
             <span className={styles.dot} aria-hidden="true" />
-            Open to internships, research &amp; engineering conversations
+            {profile.availability}
           </p>
           <h2 id="next-title" className={styles.display}>
-            Something great
+            Have an interesting problem?
             <br />
-            starts with <em>a hello.</em>
+            <em>Let&apos;s talk.</em>
           </h2>
           <Link href="/contact" className={styles.cta}>
             Let&apos;s connect
             <ArrowUpRight size={26} strokeWidth={1.3} aria-hidden="true" />
           </Link>
           <p className={styles.copy}>
-            Machine learning engineering, data science, quantitative research, or challenging technical
-            collaborations—if our interests overlap, I&apos;d love to hear from you.
+            Whether it&apos;s a Machine Learning internship, research collaboration, technical discussion or an
+            interesting project, I&apos;d love to connect. I&apos;m always open to exchanging ideas, learning from
+            others and exploring opportunities to build something meaningful.
           </p>
         </Reveal>
       </div>

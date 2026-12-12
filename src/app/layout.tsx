@@ -3,7 +3,7 @@ import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import { AppProviders } from "@/components/layout/AppProviders";
 import { MOTION_BOOT_SCRIPT } from "@/context/MotionContext";
 import { siteConfig, socialList } from "@/data/site";
-import { interests, profile } from "@/data/profile";
+import { certifications, interests, profile, recognition } from "@/data/profile";
 import "@/styles/globals.scss";
 
 const serif = Instrument_Serif({
@@ -41,11 +41,12 @@ export const metadata: Metadata = {
     "Tushar Joshi",
     "Machine Learning Engineer",
     "Data Scientist",
-    "Quantitative Research",
     "Punjab Engineering College",
     "PEC Chandigarh",
     "Electrical Engineering",
     "Deep Learning",
+    "Data Science",
+    "Amazon ML Challenge",
     "Time Series Forecasting",
     "MLOps",
     "Portfolio",
@@ -88,12 +89,16 @@ const personJsonLd = {
   "@type": "Person",
   name: profile.name,
   url: siteConfig.url,
-  jobTitle: "B.Tech Electrical Engineering student · Machine Learning",
+  jobTitle: "B.Tech Electrical Engineering student (Minor in AI) · Machine Learning",
   description: siteConfig.description,
   alumniOf: {
     "@type": "CollegeOrUniversity",
-    name: "Punjab Engineering College (PEC), Chandigarh",
+    name: profile.institutionFull,
   },
+  award: [
+    ...recognition.map((r) => `${r.title} (${r.year}) — ${r.detail}`),
+    ...certifications.map((c) => `${c.issuer} — ${c.title}: ${c.detail}`),
+  ],
   homeLocation: { "@type": "Place", name: profile.origin },
   knowsAbout: interests,
   sameAs: socialList.filter((s) => !s.placeholder && s.href.startsWith("http")).map((s) => s.href),

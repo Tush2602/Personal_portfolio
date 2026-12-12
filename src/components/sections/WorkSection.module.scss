@@ -35,6 +35,15 @@
   max-width: 50ch;
 }
 
+.highlight {
+  padding-left: 12px;
+  border-left: 2px solid $c-accent;
+  @include eyebrow(10px, $c-text);
+  text-transform: none;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+}
+
 .fakeLink {
   display: inline-flex;
   align-items: center;

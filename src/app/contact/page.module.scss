@@ -15,7 +15,7 @@
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 1px;
   margin-top: 48px;
   background: $c-line;
@@ -80,6 +80,32 @@
   @include group-hover(".card") {
     transform: translate(3px, -3px);
     color: $c-accent;
+  }
+}
+
+.availability {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 40px;
+  margin-top: 48px;
+
+  @include tablet-down {
+    grid-template-columns: 1fr;
+  }
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  dt {
+    @include eyebrow(10px, $c-accent);
+  }
+
+  dd {
+    margin: 0;
+    @include body-text(0.9688rem, $c-body);
   }
 }
 

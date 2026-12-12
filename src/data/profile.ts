@@ -1,9 +1,6 @@
 /**
- * VERIFIED PROFILE — single source of truth.
- *
- * Only facts supplied by Tushar live here. Do not add metrics, employers,
- * publications or claims that are not verified. Editable placeholders belong
- * in `site.ts`, `projects.ts` (links/screenshots) and `experiments.ts`.
+ * PROFILE — single source of truth, from Tushar's questionnaire answers
+ * (Dec 2026). Do not add metrics or claims that aren't confirmed by him.
  */
 
 export const profile = {
@@ -11,31 +8,56 @@ export const profile = {
   firstName: "Tushar",
   lastName: "Joshi",
   origin: "Uttarakhand, India",
+  currentCity: "Chandigarh, India",
   institution: "Punjab Engineering College (PEC), Chandigarh",
+  institutionFull: "Punjab Engineering College (PEC), Chandigarh (Deemed to be University)",
   institutionShort: "PEC Chandigarh",
   degree: "B.Tech in Electrical Engineering",
+  minor: "Minor in Artificial Intelligence",
   degreeShort: "B.Tech Electrical Engineering",
+  currentYear: "3rd year (pre-final year)",
   startYear: 2024,
   gradYear: 2028,
   jeeMainPercentile: "98.13",
-  cgpa: "~8.0",
+  cgpa: "7.7",
 
-  tagline: "ML Engineering. Mathematical Modelling. Systems.",
-  location: "PEC Chandigarh · India",
+  tagline: "Transforming data into intelligence through machine learning.",
+  location: "Punjab Engineering College, Chandigarh · India",
+  footerLocation: "Uttarakhand & Chandigarh · India",
   heroCaption: "Understanding intelligent systems from first principles",
+  heroFocus: ["Machine Learning", "Data Science", "Production Systems"],
+  heroStripRight: "Building. Experimenting. Evolving.",
   pitch:
-    "Electrical Engineering undergraduate at Punjab Engineering College building genuine machine learning, deep learning, and quantitative systems—grounded in mathematics, experimentation, and real engineering.",
+    "Electrical Engineering undergraduate at Punjab Engineering College building genuine machine learning, deep learning, and AI—grounded in mathematics, experimentation, and real engineering.",
+
+  // Section 01
+  thesis: ["Building intelligence.", "Learning from data.", "Engineering what matters."],
   leadLine:
-    "I bridge mathematical modelling, machine learning, and production engineering.",
-  bio: "Pursuing a B.Tech in Electrical Engineering (2024–2028) at Punjab Engineering College, Chandigarh, while building deep technical capability across machine learning, deep learning, time series forecasting, and quantitative research—focused on genuine engineering over superficial AI hype.",
+    "I build machine learning and deep learning systems, transforming data into meaningful insights and practical solutions through experimentation, modelling and engineering.",
+  bio: "I'm Tushar Joshi, an Electrical Engineering undergraduate at Punjab Engineering College, Chandigarh (2024–2028), pursuing a Minor in Artificial Intelligence. My interests lie in Machine Learning, Deep Learning and Data Science, with hands-on experience building predictive models, recommendation systems, forecasting solutions and production-oriented ML pipelines. I enjoy understanding how models work, experimenting with different approaches and turning ideas into working systems.",
+  valueTags: ["Machine Learning", "Data-Driven Thinking", "Engineering Mindset"],
+  whyMl:
+    "What fascinates me about Machine Learning is the ability to teach systems to learn from data and solve problems that aren't explicitly programmed. I enjoy going beyond using existing libraries—understanding algorithms, experimenting with architectures and building things from scratch. I'm constantly learning, building projects and exploring how intelligent systems can make a meaningful difference.",
+  summary:
+    "I'm an Electrical Engineering undergraduate pursuing a Minor in Artificial Intelligence, with a strong interest in Machine Learning, Deep Learning and Data Science. I enjoy understanding algorithms beyond their implementation, experimenting with different approaches and building complete systems from data processing to deployment.",
+
+  // Availability
+  availability: "Open to internships, research & engineering conversations",
+  seeking:
+    "Seeking Summer 2027 internships in Machine Learning, Deep Learning and Data Science. Open to research collaborations and relevant applied ML opportunities.",
+  relocation:
+    "Open to relocation for suitable opportunities across India, and to remote and hybrid roles.",
+  graduation: "Graduating 2028 · available for summer internships",
 } as const;
+
+export const coursework: string[] = ["Probability", "Statistics", "Optimization Algorithms", "Linear Algebra"];
 
 export const interests: string[] = [
   "Machine Learning",
   "Deep Learning",
   "Data Science",
   "Computer Vision",
-  "NLP",
+  "Natural Language Processing",
   "Time Series Forecasting",
   "Statistical Learning",
   "Quantitative Research",
@@ -52,17 +74,14 @@ export interface SkillGroup {
 
 /** Project & learning experience — not claims of professional seniority. */
 export const skillGroups: SkillGroup[] = [
-  {
-    id: "programming",
-    label: "Programming",
-    items: ["Python", "SQL", "C/C++", "JavaScript (fundamentals)"],
-  },
+  { id: "programming", label: "Programming", items: ["Python", "SQL"] },
   {
     id: "ml",
     label: "Machine Learning",
     items: [
       "Scikit-learn",
-      "Regression & Classification",
+      "Regression",
+      "Classification",
       "Decision Trees",
       "Random Forest",
       "XGBoost",
@@ -81,12 +100,14 @@ export const skillGroups: SkillGroup[] = [
       "PyTorch",
       "TensorFlow",
       "Keras",
+      "ANN",
       "CNN",
-      "Neural Networks",
+      "Transformers",
       "NLP",
       "Word2Vec",
       "BERT",
       "Embeddings",
+      "Attention Mechanisms",
     ],
   },
   {
@@ -101,21 +122,19 @@ export const skillGroups: SkillGroup[] = [
       "Temporal Fusion Transformer",
       "N-BEATS",
       "Chronos",
+      "GARCH",
       "Statistical Forecasting",
     ],
   },
   {
+    id: "math",
+    label: "Mathematics & Statistics",
+    items: ["Statistics", "Probability", "Linear Algebra", "Optimization", "Quantitative Modelling", "Model Evaluation"],
+  },
+  {
     id: "data",
     label: "Data & Visualization",
-    items: [
-      "Pandas",
-      "NumPy",
-      "Matplotlib",
-      "Seaborn",
-      "Power BI",
-      "Tableau",
-      "Excel",
-    ],
+    items: ["NumPy", "Pandas", "Matplotlib", "Seaborn", "Plotly", "Power BI", "Tableau", "Excel"],
   },
   {
     id: "eng",
@@ -125,11 +144,16 @@ export const skillGroups: SkillGroup[] = [
       "FastAPI",
       "Streamlit",
       "Docker",
-      "Redis",
       "MySQL",
       "MongoDB",
+      "PostgreSQL",
       "MLflow",
-      "Git & GitHub",
+      "Prefect",
+      "MLOps",
+      "REST APIs",
+      "Database Management",
+      "Git",
+      "GitHub",
       "Hugging Face",
     ],
   },
@@ -139,9 +163,8 @@ export const careerTargets: string[] = [
   "Machine Learning Engineer",
   "Data Scientist",
   "Applied ML Engineer",
-  "AI Engineer",
+  "Deep Learning Engineer",
   "Research-oriented ML roles",
-  "Quantitative Research",
 ];
 
 // ----------------------------------------------------------------------------
@@ -163,23 +186,93 @@ export const heroMetrics: Metric[] = [
     caption: "Quantitative & analytical foundation",
   },
   {
-    value: "~8.0",
+    value: "7.7",
     suffix: "/10",
     label: "B.Tech CGPA at PEC Chandigarh",
     caption: "Electrical Engineering · Class of 2028",
   },
   {
-    value: "05",
-    suffix: "+",
-    label: "Core ML & Quant systems built",
-    caption: "Pipelines, vision, forecasting & finance",
+    value: "Top 6",
+    suffix: "%",
+    label: "Amazon ML Challenge 2026",
+    caption: "Ranked 1,800 among 32,000+ teams",
   },
 ];
 
-export const heroStatement: string[] = [
-  "The math.",
-  "The model.",
-  "The real-world system.",
+export const heroStatement: string[] = ["The data.", "The model.", "The intelligence."];
+
+// ----------------------------------------------------------------------------
+// RECOGNITION (About page + section 04 + llms.txt)
+// ----------------------------------------------------------------------------
+export interface Recognition {
+  year: string;
+  title: string;
+  detail: string;
+  kind: "Competition" | "Scholarship" | "Exam" | "Certification" | "Leadership";
+}
+
+export const recognition: Recognition[] = [
+  {
+    year: "2026",
+    title: "Amazon ML Challenge",
+    detail: "Ranked 1,800 of 32,000+ teams (top 6%) with an F0.5 score of 0.969.",
+    kind: "Competition",
+  },
+  {
+    year: "2025",
+    title: "Smart India Hackathon — Internal Round",
+    detail: "Team Leader, Team Minor Inconvenience · Alumni Data Management problem statement.",
+    kind: "Leadership",
+  },
+  {
+    year: "2024–25",
+    title: "Reliance Foundation Undergraduate Scholarship",
+    detail: "Scholarship recipient.",
+    kind: "Scholarship",
+  },
+  {
+    year: "2024",
+    title: "JEE Main",
+    detail: "98.13 percentile.",
+    kind: "Exam",
+  },
+];
+
+export interface Certification {
+  title: string;
+  issuer: string;
+  detail: string;
+}
+
+export const certifications: Certification[] = [
+  { title: "Introduction to Machine Learning", issuer: "NPTEL", detail: "Silver Elite certificate · Top 5% nationwide" },
+  { title: "Advanced SQL", issuer: "HackerRank", detail: "Certification" },
+  {
+    title: "Professional coursework",
+    issuer: "Udemy",
+    detail: "Machine Learning, Deep Learning, Computer Vision, Time Series Forecasting, Generative AI and Agentic AI",
+  },
+];
+
+export interface Leadership {
+  role: string;
+  context: string;
+  detail: string;
+  year?: string;
+}
+
+export const leadership: Leadership[] = [
+  {
+    role: "Team Leader",
+    context: "Smart India Hackathon — Internal Round",
+    detail: "Led Team Minor Inconvenience on the Alumni Data Management problem statement.",
+    year: "2025",
+  },
+  {
+    role: "Team Leader",
+    context: "Entrepreneurship Project · Wadhwani Foundation programme",
+    detail: "Worked on startup ideation and business development as part of the programme.",
+  },
 ];
 
 // ----------------------------------------------------------------------------
@@ -192,50 +285,33 @@ export interface TimelineNode {
   active?: boolean;
 }
 
-/** Section 04 Part B — academic & engineering story. */
-export const foundationTimeline: TimelineNode[] = [
-  {
-    year: "2024",
-    title: "Entering PEC Chandigarh.",
-    body: "Achieved 98.13 percentile in JEE Main and began B.Tech in Electrical Engineering while committing to Python, data science, and core machine learning.",
-  },
-  {
-    year: "2025",
-    title: "From models to pipelines.",
-    body: "Expanded into PyTorch, TensorFlow, NLP, computer vision, time series forecasting, and full-stack ML deployment tools (FastAPI, Docker, MLflow).",
-  },
-  {
-    year: "Today",
-    title: "Deepening ML & Quant rigor.",
-    body: "Building modular systems across volatility analysis, drift-monitored pipelines, and recommendation engines while targeting ML Engineer, Data Scientist, and Quantitative Research paths.",
-    active: true,
-  },
-];
-
-/** Interlude — journey timeline. */
+/** Interlude + About page. */
 export const journeyTimeline: TimelineNode[] = [
   {
     year: "2024",
-    title: "Building the quantitative base.",
-    body: "Scored 98.13 percentile in JEE Main and joined Punjab Engineering College (PEC), Chandigarh for B.Tech in Electrical Engineering.",
+    title: "Building the quantitative foundation.",
+    body: "Secured 98.13 percentile in JEE Main and joined PEC Chandigarh for B.Tech in Electrical Engineering.",
   },
   {
     year: "2025",
-    title: "Committing to real ML engineering.",
-    body: "Moved beyond theory into Python, Scikit-learn, PyTorch, TensorFlow, time series forecasting, computer vision, and NLP systems.",
+    title: "Moving from theory to implementation.",
+    body: "Developed foundations in Python, machine learning, deep learning, NLP and time series forecasting through hands-on projects.",
   },
   {
     year: "Today",
-    title: "Engineering complete intelligent systems.",
-    body: "Building VolWatch, CineMate, and drift-monitored production ML pipelines while sharpening mathematical modelling and systems skills (~8.0 CGPA).",
+    title: "Engineering intelligent systems.",
+    body: "Building end-to-end ML solutions through CineMate V2, VolWatch and production ML pipelines, combining modelling, experimentation and deployment. Currently learning reinforcement learning.",
     active: true,
   },
   {
     year: "Next",
     title: "Graduating 2028 & beyond.",
-    body: "Stepping into Machine Learning Engineering, Data Science, Applied AI, or Quantitative Research—becoming an engineer who independently designs, evaluates, and ships intelligent systems.",
+    body: "Stepping into ML engineering, data science, applied AI or MLOps.",
   },
 ];
+
+/** Section 04 Part B — the first three nodes. */
+export const foundationTimeline: TimelineNode[] = journeyTimeline.slice(0, 3);
 
 // ----------------------------------------------------------------------------
 // PERSPECTIVES (Section 01 + Section 04 Part C tab copy)
@@ -243,7 +319,7 @@ export const journeyTimeline: TimelineNode[] = [
 export type PerspectiveMode = "STRUCTURES" | "RIPPLES" | "CONSTELLATION";
 
 export interface Perspective {
-  id: "model" | "forecast" | "deploy";
+  id: "model" | "analyze" | "deploy";
   tab: string;
   mode: PerspectiveMode;
   headline: string;
@@ -257,26 +333,26 @@ export const perspectives: Perspective[] = [
     id: "model",
     tab: "Model",
     mode: "STRUCTURES",
-    headline: "Understand the mathematics inside.",
-    body: "Designing ML and deep learning architectures from first principles rather than relying on black-box wrappers.",
-    linkLabel: "Explore ML systems",
-    href: "/work",
+    headline: "Teach machines to learn from data.",
+    body: "Building predictive models, recommendation systems and deep learning architectures through experimentation, feature engineering and rigorous evaluation.",
+    linkLabel: "Explore ML projects",
+    href: "/work/cinemate",
   },
   {
-    id: "forecast",
-    tab: "Forecast",
+    id: "analyze",
+    tab: "Analyze",
     mode: "RIPPLES",
-    headline: "Find signal in noisy sequences.",
-    body: "Statistical forecasting, volatility estimation, and quantitative modelling grounded in disciplined evaluation.",
-    linkLabel: "Explore quant & forecasting",
+    headline: "Discover patterns and extract insights.",
+    body: "Exploring statistical learning, time series forecasting and data-driven approaches to understand complex patterns and make better predictions.",
+    linkLabel: "Explore forecasting work",
     href: "/work/volwatch",
   },
   {
     id: "deploy",
     tab: "Deploy",
     mode: "CONSTELLATION",
-    headline: "Turn models into reliable software.",
-    body: "End-to-end pipelines with drift detection, retraining workflows, APIs, and containerization.",
+    headline: "Turn machine learning into real-world systems.",
+    body: "Developing end-to-end ML pipelines with preprocessing, model tracking, drift monitoring, APIs, containerization and automated retraining.",
     linkLabel: "Explore production builds",
     href: "/work/production-ml-pipeline",
   },
@@ -299,7 +375,7 @@ export const disciplines: Discipline[] = [
     index: "01",
     domain: "Machine Learning & Deep Learning",
     title: "Build with mathematical clarity.",
-    body: "Start from the objective and the data distribution, then choose model families for reasons that can be explained—and measured.",
+    body: "Start from the problem and the data, then choose and compare model families for reasons that can be explained—and measured.",
     stack: [
       "Python",
       "Scikit-learn",
@@ -308,23 +384,49 @@ export const disciplines: Discipline[] = [
       "PyTorch",
       "TensorFlow",
       "CNN",
+      "Transformers",
       "BERT",
       "Feature Engineering",
     ],
     steps: [
-      "Understand the objective & data distribution",
-      "Engineer features & compare model families",
-      "Validate rigorously & optimize",
+      "Understand the problem and data",
+      "Engineer features and develop models",
+      "Evaluate, optimize and interpret results",
     ],
   },
   {
     index: "02",
+    domain: "Production ML & MLOps",
+    title: "Engineer for reliability, not demos.",
+    body: "Package models as reproducible, tracked and containerized services, then watch them for drift once they meet real data.",
+    stack: [
+      "FastAPI",
+      "Flask",
+      "Streamlit",
+      "Docker",
+      "PostgreSQL",
+      "MySQL",
+      "MongoDB",
+      "MLflow",
+      "Prefect",
+      "Git",
+      "Hugging Face",
+    ],
+    steps: [
+      "Design reproducible data and training pipelines",
+      "Deploy models and build APIs",
+      "Monitor drift, evaluate performance and manage retraining",
+    ],
+  },
+  {
+    index: "03",
     domain: "Time Series & Quantitative Modelling",
     title: "Model time, uncertainty & signal.",
     body: "Treat sequences as processes, not tables—benchmarking classical and neural forecasters under evaluation that respects time.",
     stack: [
       "ARIMA / SARIMAX",
       "Prophet",
+      "GARCH",
       "LSTM",
       "Temporal Fusion Transformer",
       "N-BEATS",
@@ -332,32 +434,9 @@ export const disciplines: Discipline[] = [
       "Parkinson Volatility",
     ],
     steps: [
-      "Inspect stationarity, seasonality & volatility",
-      "Benchmark statistical & neural forecasters",
-      "Stress-test with disciplined backtests",
-    ],
-  },
-  {
-    index: "03",
-    domain: "Production ML & Systems",
-    title: "Engineer for reliability, not demos.",
-    body: "Package models as modular, tracked and containerized services, then watch them for drift once they meet real data.",
-    stack: [
-      "FastAPI",
-      "Flask",
-      "Streamlit",
-      "Docker",
-      "Redis",
-      "MySQL",
-      "MongoDB",
-      "MLflow",
-      "Git",
-      "Hugging Face",
-    ],
-    steps: [
-      "Modularize pipelines & experiment tracking",
-      "Containerize APIs & data stores",
-      "Monitor drift & automate retraining",
+      "Analyze temporal patterns and statistical properties",
+      "Build and benchmark forecasting models",
+      "Backtest, validate and optimize",
     ],
   },
 ];

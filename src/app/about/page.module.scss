@@ -182,3 +182,70 @@
     @include display-serif(1.35rem, 1.25);
   }
 }
+
+// ---- Why ML ------------------------------------------------------------------
+.quote {
+  @include display-serif(clamp(1.35rem, 2vw, 1.8rem), 1.4);
+  color: $c-pitch;
+  max-width: 38ch;
+}
+
+// ---- Recognition -------------------------------------------------------------
+.recList {
+  margin-top: 40px;
+  @include hairline-top;
+
+  li {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1.3fr);
+    align-items: baseline;
+    gap: 8px 28px;
+    padding: 22px 0;
+    @include hairline-bottom;
+
+    @include tablet-down {
+      grid-template-columns: 90px 1fr;
+    }
+  }
+}
+
+.recYear {
+  @include eyebrow(11px, $c-accent);
+}
+
+.recTitle {
+  @include display-serif(clamp(1.3rem, 1.9vw, 1.7rem), 1.15);
+}
+
+.recDetail {
+  @include body-text(0.9375rem, $c-body);
+
+  @include tablet-down {
+    grid-column: 2;
+  }
+}
+
+.cardList {
+  width: 100%;
+  @include hairline-top;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px 0;
+    @include hairline-bottom;
+  }
+}
+
+.cardMeta {
+  @include eyebrow(10px, $c-accent);
+}
+
+.cardTitle {
+  @include display-serif(1.35rem, 1.2);
+}
+
+.cardDetail {
+  @include body-text(0.9063rem, $c-body);
+}

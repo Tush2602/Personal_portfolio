@@ -10,16 +10,18 @@ interface PageHeaderProps {
   title: ReactNode;
   intro?: ReactNode;
   children?: ReactNode;
+  /** Smaller title for long headlines */
+  compact?: boolean;
 }
 
 /** Shared opener for sub-pages (/work, /about, /contact). */
-export function PageHeader({ index, label, descriptor, title, intro, children }: PageHeaderProps) {
+export function PageHeader({ index, label, descriptor, title, intro, children, compact }: PageHeaderProps) {
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
         <SectionHeader index={index} title={label} descriptor={descriptor} />
         <div className={styles.grid}>
-          <h1 className={styles.title}>{title}</h1>
+          <h1 className={compact ? `${styles.title} ${styles.compact}` : styles.title}>{title}</h1>
           {(intro || children) && (
             <div className={styles.side}>
               {intro && <p className={styles.intro}>{intro}</p>}
