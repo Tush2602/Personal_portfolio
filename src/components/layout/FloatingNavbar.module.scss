@@ -1,0 +1,329 @@
+@use "../../styles/core" as *;
+
+// ============================================================================
+// PILL
+// ============================================================================
+.wrap {
+  position: fixed;
+  top: 18px;
+  left: 0;
+  right: 0;
+  z-index: $z-nav;
+  display: flex;
+  justify-content: center;
+  padding-inline: 16px;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  transition:
+    transform $dur-slow $ease,
+    opacity $dur-slow $ease;
+
+  &[data-hidden="true"] {
+    transform: translate3d(0, -135%, 0);
+    opacity: 0;
+  }
+
+  @include mobile {
+    top: 12px;
+    padding-inline: 12px;
+  }
+}
+
+.pill {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  max-width: $nav-max;
+  padding: 7px 7px 7px 24px;
+  border-radius: $radius-pill;
+  border: 1px solid $c-line;
+  @include glass;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+  transition: border-color $dur-base $ease;
+
+  .wrap[data-scrolled="true"] & {
+    border-color: rgba(255, 255, 255, 0.11);
+  }
+
+  @include mobile {
+    padding: 6px 6px 6px 18px;
+  }
+}
+
+.logo {
+  font-family: $font-serif;
+  font-size: 21px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: $c-text;
+  white-space: nowrap;
+  padding-block: 6px;
+  @include focus-ring(4px);
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+
+  @include mobile {
+    gap: 0;
+  }
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+
+  @include tablet-only {
+    gap: 18px;
+  }
+
+  @include mobile {
+    display: none;
+  }
+}
+
+// ============================================================================
+// CTA CLUSTER — two adjacent pills, one link
+// ============================================================================
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: $radius-pill;
+  @include focus-ring(3px);
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.ctaText {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding-inline: 16px;
+  border-radius: $radius-pill;
+  border: 1px solid $c-line-pill;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.8125rem;
+  color: $c-text;
+  white-space: nowrap;
+  transition:
+    background $dur-base $ease,
+    color $dur-base $ease,
+    border-color $dur-base $ease;
+
+  @include group-hover(".cta") {
+    background: $c-text;
+    border-color: $c-text;
+    color: $c-bg;
+  }
+}
+
+.ctaIcon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid $c-line-pill;
+  background: rgba(255, 255, 255, 0.04);
+  color: $c-text;
+  transition:
+    background $dur-base $ease,
+    color $dur-base $ease,
+    border-color $dur-base $ease,
+    transform $dur-base $ease;
+
+  @include group-hover(".cta") {
+    background: $c-accent;
+    border-color: $c-accent;
+    color: $c-bg;
+    transform: rotate(12deg);
+  }
+}
+
+// ============================================================================
+// HAMBURGER (mobile only)
+// ============================================================================
+.menuButton {
+  @include reset-button;
+  display: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid $c-line-pill;
+  background: rgba(255, 255, 255, 0.04);
+  @include focus-ring(3px);
+
+  @include mobile {
+    display: grid;
+  }
+}
+
+.burger {
+  position: relative;
+  display: block;
+  width: 16px;
+  height: 8px;
+
+  span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: $c-text;
+    transition:
+      transform $dur-base $ease,
+      top $dur-base $ease;
+  }
+
+  span:first-child {
+    top: 0;
+  }
+  span:last-child {
+    top: 7px;
+  }
+
+  &[data-open="true"] {
+    span:first-child {
+      top: 3.5px;
+      transform: rotate(45deg);
+    }
+    span:last-child {
+      top: 3.5px;
+      transform: rotate(-45deg);
+    }
+  }
+}
+
+// ============================================================================
+// DRAWER
+// ============================================================================
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: $z-nav - 1;
+  background: rgba(5, 5, 5, 0.86);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity $dur-slow $ease,
+    visibility 0s linear $dur-slow;
+
+  &[data-open="true"] {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity $dur-slow $ease,
+      visibility 0s linear 0s;
+  }
+
+  // Never shown on desktop, even if state lingers
+  @include desktop {
+    display: none;
+  }
+}
+
+.drawerInner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 104px $gutter-mobile 32px;
+  overflow-y: auto;
+}
+
+.drawerEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  @include eyebrow(10px, $c-muted);
+  padding-bottom: 16px;
+  border-bottom: 1px solid $c-line;
+}
+
+.drawerDot {
+  @include accent-dot(5px);
+}
+
+.drawerList {
+  margin-top: 8px;
+
+  li {
+    border-bottom: 1px solid $c-line;
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    transition:
+      opacity $dur-slow $ease,
+      transform $dur-slow $ease;
+
+    .drawer[data-open="true"] & {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+}
+
+.drawerLink {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 18px 0;
+  color: $c-text;
+  @include focus-ring(2px);
+
+  &:active .drawerLabel {
+    font-style: italic;
+  }
+}
+
+.drawerIndex {
+  @include eyebrow(11px, $c-accent);
+  min-width: 22px;
+}
+
+.drawerLabel {
+  font-family: $font-serif;
+  font-size: clamp(2.4rem, 11vw, 3.2rem);
+  line-height: 1;
+  letter-spacing: $tracking-display;
+}
+
+.drawerArrow {
+  margin-left: auto;
+  align-self: center;
+  color: $c-muted;
+}
+
+.drawerFooter {
+  margin-top: auto;
+  padding-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.drawerSocials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+
+  a {
+    @include eyebrow(10px, $c-body);
+    @include focus-ring(2px);
+  }
+}
+
+.drawerMeta {
+  @include eyebrow(10px, $c-muted);
+}

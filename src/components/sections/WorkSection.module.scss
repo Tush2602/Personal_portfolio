@@ -1,0 +1,201 @@
+@use "../../styles/core" as *;
+
+.card {
+  position: relative;
+}
+
+// Stretched link covers the whole card
+.stretched {
+  @include focus-ring(4px);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+}
+
+.eyebrow {
+  display: flex;
+  gap: 12px;
+  @include eyebrow(10px, $c-body);
+}
+
+.titleLg {
+  @include display-serif(clamp(1.9rem, 2.8vw, 2.4rem), 1.08);
+}
+
+.title {
+  @include display-serif(clamp(1.6rem, 2.2vw, 2rem), 1.1);
+}
+
+.desc {
+  @include body-text(0.9688rem, $c-body);
+  max-width: 50ch;
+}
+
+.fakeLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid $c-line-strong;
+  font-size: 0.9375rem;
+  color: $c-text;
+  transition: border-color $dur-base $ease;
+
+  svg {
+    transition: transform $dur-base $ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    [data-card]:hover & {
+      border-color: $c-accent;
+      svg {
+        transform: translate(2px, -2px);
+      }
+    }
+  }
+}
+
+// ---- Featured --------------------------------------------------------------------
+.featured {
+  margin-top: clamp(56px, 6vw, 88px);
+}
+
+.featuredInner {
+  display: grid;
+  grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+  align-items: center;
+  gap: 32px clamp(40px, 5vw, 80px);
+
+  @include tablet-down {
+    grid-template-columns: 1fr;
+  }
+}
+
+.featuredCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+// ---- Pair ----------------------------------------------------------------------------
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 32px;
+  margin-top: clamp(64px, 7vw, 104px);
+
+  @include tablet-down {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pairInner {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.pairCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+// ---- More ways I build -------------------------------------------------------------
+.more {
+  margin-top: clamp(80px, 8vw, 120px);
+}
+
+.rows {
+  margin-top: 18px;
+  @include hairline-top;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) 1.6fr auto;
+  align-items: center;
+  gap: 12px 32px;
+  padding: 26px 12px;
+  @include hairline-bottom;
+  transition: background $dur-base $ease;
+  @include focus-ring(-2px);
+
+  @include hover {
+    background: $c-surface;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr auto;
+    padding: 22px 0;
+  }
+}
+
+.rowEyebrow {
+  @include eyebrow(10px, $c-muted);
+
+  @include mobile {
+    grid-column: 1 / -1;
+  }
+}
+
+.rowTitle {
+  @include display-serif(clamp(1.5rem, 2.4vw, 2.1rem), 1.1);
+}
+
+.rowArrow {
+  color: $c-body;
+  transition:
+    transform $dur-base $ease,
+    color $dur-base $ease;
+
+  @include group-hover(".row") {
+    transform: translate(3px, -3px);
+    color: $c-accent;
+  }
+}
+
+.allWork {
+  margin-top: 28px;
+}
+
+// ---- Sub-nav strip -------------------------------------------------------------------
+.subnav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: clamp(64px, 7vw, 104px);
+  @include hairline-y;
+
+  @include tablet-down {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.subnavLink {
+  justify-content: space-between;
+  padding: 22px 20px;
+  font-size: 0.875rem;
+  border-left: 1px solid $c-line;
+
+  &:first-child {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  @include tablet-down {
+    &:nth-child(3) {
+      border-left: 0;
+      padding-left: 0;
+    }
+    &:nth-child(n + 3) {
+      border-top: 1px solid $c-line;
+    }
+  }
+}

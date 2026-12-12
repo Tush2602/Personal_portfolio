@@ -1,0 +1,103 @@
+@use "../../styles/core" as *;
+
+.page {
+  @include container;
+  padding-bottom: clamp(96px, 10vw, 144px);
+}
+
+.direct {
+  margin-top: clamp(80px, 9vw, 128px);
+}
+
+.directBody {
+  margin-top: 40px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin-top: 48px;
+  background: $c-line;
+  @include hairline-y;
+
+  @include tablet-down {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 100%;
+  padding: 26px 22px;
+  background: $c-bg;
+  transition: background $dur-base $ease;
+  @include focus-ring(-2px);
+
+  @include hover {
+    background: $c-surface;
+  }
+
+  @include mobile {
+    padding: 22px 4px;
+  }
+}
+
+.cardIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid $c-line-strong;
+  color: $c-text;
+}
+
+.cardText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.cardLabel {
+  @include display-serif(1.4rem, 1.15);
+}
+
+.cardBlurb {
+  @include body-text(0.8125rem, $c-muted);
+}
+
+.cardArrow {
+  color: $c-body;
+  transition:
+    transform $dur-base $ease,
+    color $dur-base $ease;
+
+  @include group-hover(".card") {
+    transform: translate(3px, -3px);
+    color: $c-accent;
+  }
+}
+
+.formSection {
+  margin-top: clamp(96px, 10vw, 144px);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 40px clamp(48px, 6vw, 104px);
+  margin-top: 48px;
+
+  @include tablet-down {
+    grid-template-columns: 1fr;
+  }
+}
+
+.formTitle {
+  @include display-serif($fs-display-md, 1.04);
+}

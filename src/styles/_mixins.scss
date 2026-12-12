@@ -1,0 +1,236 @@
+@use "tokens" as *;
+
+// ============================================================================
+// RESPONSIVE
+// ============================================================================
+@mixin mobile {
+  @media (max-width: $bp-mobile) {
+    @content;
+  }
+}
+
+@mixin tablet-down {
+  @media (max-width: $bp-tablet) {
+    @content;
+  }
+}
+
+@mixin tablet-only {
+  @media (min-width: #{$bp-mobile + 1}) and (max-width: $bp-tablet) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: #{$bp-tablet + 1}) {
+    @content;
+  }
+}
+
+@mixin wide {
+  @media (min-width: $bp-wide) {
+    @content;
+  }
+}
+
+// Only apply hover styles on devices that can actually hover.
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+// Group hover: `.parent:hover .child` only on hover-capable devices.
+@mixin group-hover($parent) {
+  @media (hover: hover) and (pointer: fine) {
+    #{$parent}:hover & {
+      @content;
+    }
+  }
+}
+
+// ============================================================================
+// MOTION GATING
+// `motion-safe` = only when the global kill-switch is ON.
+// ============================================================================
+@mixin motion-safe {
+  @at-root html:not([data-motion="off"]) #{&} {
+    @content;
+  }
+}
+
+@mixin motion-off {
+  @at-root html[data-motion="off"] #{&} {
+    @content;
+  }
+}
+
+// ============================================================================
+// LAYOUT
+// ============================================================================
+@mixin container {
+  width: 100%;
+  max-width: $container + ($gutter * 2);
+  margin-inline: auto;
+  padding-inline: $gutter;
+
+  @include mobile {
+    padding-inline: $gutter-mobile;
+  }
+}
+
+@mixin section-space($top: true, $bottom: true) {
+  @if $top {
+    padding-top: $section-space;
+  }
+  @if $bottom {
+    padding-bottom: $section-space;
+  }
+
+  @include mobile {
+    @if $top {
+      padding-top: $section-space-mobile;
+    }
+    @if $bottom {
+      padding-bottom: $section-space-mobile;
+    }
+  }
+}
+
+@mixin hairline-top($color: $c-line) {
+  border-top: 1px solid $color;
+}
+
+@mixin hairline-bottom($color: $c-line) {
+  border-bottom: 1px solid $color;
+}
+
+@mixin hairline-y($color: $c-line) {
+  border-top: 1px solid $color;
+  border-bottom: 1px solid $color;
+}
+
+// ============================================================================
+// TYPOGRAPHY
+// ============================================================================
+
+// Instrument Serif display with signature upright/italic contrast.
+@mixin display-serif($size: $fs-display-lg, $lh: 1) {
+  font-family: $font-serif;
+  font-weight: 400;
+  font-size: $size;
+  line-height: $lh;
+  letter-spacing: $tracking-display;
+  color: $c-text;
+  text-wrap: balance;
+
+  em {
+    font-style: italic;
+  }
+}
+
+// Telemetry eyebrow (uppercase mono, tracked)
+@mixin eyebrow($size: 10px, $color: $c-muted) {
+  font-family: $font-mono;
+  font-size: $size;
+  font-weight: 400;
+  letter-spacing: $tracking-eyebrow;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: $color;
+}
+
+@mixin body-text($size: 1rem, $color: $c-body) {
+  font-family: $font-sans;
+  font-size: $size;
+  line-height: 1.65;
+  color: $color;
+}
+
+// Amber accent square (5px) used in section headers
+@mixin accent-square($size: 5px) {
+  display: inline-block;
+  flex: none;
+  width: $size;
+  height: $size;
+  background: $c-accent;
+}
+
+// Glowing amber dot
+@mixin accent-dot($size: 6px) {
+  display: inline-block;
+  flex: none;
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+  background: $c-accent;
+  box-shadow: 0 0 8px $c-accent-glow;
+}
+
+// Underlined editorial link with hairline that brightens on hover
+@mixin underline-link($color: $c-text) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 4px;
+  color: $color;
+  font-family: $font-sans;
+  font-size: 0.9375rem;
+  border-bottom: 1px solid $c-line-strong;
+  transition:
+    border-color $dur-base $ease,
+    color $dur-base $ease;
+
+  svg {
+    transition: transform $dur-base $ease;
+  }
+
+  @include hover {
+    border-color: $c-accent;
+    svg {
+      transform: translate(2px, -2px);
+    }
+  }
+}
+
+// ============================================================================
+// A11Y / UTILITIES
+// ============================================================================
+@mixin focus-ring($offset: 3px) {
+  &:focus-visible {
+    outline: 1px solid $c-accent;
+    outline-offset: $offset;
+  }
+}
+
+@mixin visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@mixin reset-button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+@mixin glass {
+  background: $c-glass;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}

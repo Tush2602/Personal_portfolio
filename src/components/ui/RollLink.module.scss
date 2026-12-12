@@ -1,0 +1,52 @@
+@use "../../styles/core" as *;
+
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: $font-sans;
+  font-size: 0.875rem;
+  letter-spacing: -0.005em;
+  color: $c-body;
+  transition: color $dur-base $ease;
+  @include focus-ring(4px);
+
+  @include hover {
+    color: $c-text;
+  }
+
+  &[aria-current="page"] {
+    color: $c-text;
+  }
+}
+
+.mask {
+  position: relative;
+  display: inline-block;
+  height: 1.25em;
+  line-height: 1.25em;
+  overflow: hidden;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  transform: translate3d(0, 0, 0);
+  transition: transform $dur-base $ease;
+  will-change: transform;
+
+  @include group-hover(".link") {
+    transform: translate3d(0, -50%, 0);
+  }
+
+  .link:focus-visible & {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.line {
+  display: block;
+  height: 1.25em;
+  white-space: nowrap;
+}

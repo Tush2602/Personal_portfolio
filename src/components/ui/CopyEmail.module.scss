@@ -1,0 +1,46 @@
+@use "../../styles/core" as *;
+
+.wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+}
+
+.email {
+  @include display-serif(clamp(1.6rem, 3.2vw, 2.6rem), 1.1);
+  border-bottom: 1px solid $c-line-strong;
+  padding-bottom: 6px;
+  overflow-wrap: anywhere;
+  transition:
+    color $dur-base $ease,
+    border-color $dur-base $ease;
+  @include focus-ring(4px);
+
+  @include hover {
+    color: $c-accent;
+    border-color: $c-accent;
+  }
+}
+
+.button {
+  @include reset-button;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding-inline: 14px;
+  border-radius: $radius-sharp;
+  border: 1px solid $c-line-strong;
+  font-size: 0.8125rem;
+  color: $c-text;
+  transition:
+    background $dur-base $ease,
+    color $dur-base $ease;
+  @include focus-ring(3px);
+
+  @include hover {
+    background: $c-text;
+    color: $c-bg;
+  }
+}

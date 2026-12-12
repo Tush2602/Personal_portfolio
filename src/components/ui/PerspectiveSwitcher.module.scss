@@ -1,0 +1,143 @@
+@use "../../styles/core" as *;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+
+  p {
+    @include eyebrow(10px, $c-muted);
+  }
+}
+
+.barActive {
+  color: $c-accent;
+}
+
+// ---- Tabs --------------------------------------------------------------------
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.tab {
+  @include reset-button;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  border-radius: $radius-sharp;
+  border: 1px solid $c-line-mid;
+  background: transparent;
+  color: $c-body;
+  font-size: 0.875rem;
+  transition:
+    background $dur-base $ease,
+    color $dur-base $ease,
+    border-color $dur-base $ease;
+  @include focus-ring(3px);
+
+  @include hover {
+    border-color: $c-line-strong;
+    color: $c-text;
+  }
+
+  &[data-active="true"] {
+    background: $c-text;
+    border-color: $c-text;
+    color: $c-bg;
+  }
+}
+
+.tabArrow {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  opacity: 0.7;
+}
+
+// ---- Panel -----------------------------------------------------------------------
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.panelInner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+
+  @include motion-safe {
+    animation: panelIn 0.6s $ease both;
+  }
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.headline {
+  @include display-serif(clamp(1.5rem, 2vw, 1.85rem), 1.15);
+}
+
+.headlineLg {
+  @include display-serif($fs-display-md, 1.04);
+}
+
+.copy {
+  @include body-text(0.9688rem, $c-body);
+  max-width: 48ch;
+  margin-bottom: 6px;
+}
+
+.prompt {
+  @include eyebrow(10px, $c-muted);
+  text-transform: none;
+  letter-spacing: 0.04em;
+  font-style: italic;
+}
+
+// ---- Split variant (Section 04C) ----------------------------------------------
+.split {
+  @include hairline-y;
+  padding-block: 22px 40px;
+}
+
+.splitGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 40px 64px;
+  margin-top: 18px;
+
+  @include tablet-down {
+    grid-template-columns: 1fr;
+  }
+}
+
+.splitCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+
+  @include tablet-down {
+    order: 2;
+  }
+}

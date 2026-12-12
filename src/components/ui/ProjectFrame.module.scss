@@ -1,0 +1,107 @@
+@use "../../styles/core" as *;
+
+.frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: $c-surface;
+  overflow: hidden;
+  transition: border-color $dur-base $ease;
+
+  // Parent cards set data-card on themselves; hover is scoped there.
+  @media (hover: hover) and (pointer: fine) {
+    :global([data-card]):hover & {
+      border-color: $c-line-strong;
+    }
+  }
+}
+
+.chrome {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  border-bottom: 1px solid $c-line;
+  background: #0d0d0d;
+}
+
+.dots {
+  position: absolute;
+  left: 14px;
+  display: flex;
+  gap: 6px;
+
+  i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #2a2a28;
+  }
+}
+
+.url {
+  padding: 3px 14px;
+  border-radius: $radius-pill;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid $c-line;
+  @include eyebrow(9px, $c-muted);
+  letter-spacing: 0.08em;
+  text-transform: none;
+}
+
+.viewport {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+
+  > svg,
+  .img {
+    transition: transform 1.2s $ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :global([data-card]):hover & > svg,
+    :global([data-card]):hover & .img {
+      transform: scale(1.025);
+    }
+  }
+}
+
+.img {
+  object-fit: cover;
+}
+
+.tag {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 5px 9px;
+  background: rgba(5, 5, 5, 0.82);
+  border: 1px solid $c-line;
+  @include eyebrow(9px, $c-body);
+}
+
+.badge {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: $c-text;
+  color: $c-bg;
+  transition:
+    transform $dur-base $ease,
+    background $dur-base $ease;
+
+  @media (hover: hover) and (pointer: fine) {
+    :global([data-card]):hover & {
+      transform: scale(1.14);
+      background: $c-accent;
+    }
+  }
+}

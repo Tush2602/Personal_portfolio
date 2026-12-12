@@ -1,0 +1,41 @@
+@use "../../styles/core" as *;
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+  @include mobile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+.left {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  @include eyebrow(11px, $c-text);
+}
+
+.square {
+  @include accent-square(5px);
+}
+
+.slash {
+  color: $c-muted;
+}
+
+.right {
+  @include eyebrow(10px, $c-muted);
+  text-align: right;
+
+  @include mobile {
+    text-align: left;
+    padding-left: 17px; // align under title text
+  }
+}

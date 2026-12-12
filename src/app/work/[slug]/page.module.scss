@@ -1,0 +1,220 @@
+@use "../../../styles/core" as *;
+
+.article {
+  @include container;
+  padding-top: clamp(124px, 13vw, 168px);
+}
+
+// ---- Header --------------------------------------------------------------------
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  @include eyebrow(10px, $c-body);
+  transition: color $dur-base $ease;
+  @include focus-ring(3px);
+
+  @include hover {
+    color: $c-text;
+  }
+}
+
+.eyebrow {
+  @include eyebrow(10px, $c-body);
+}
+
+.idx {
+  color: $c-accent;
+  margin-right: 6px;
+}
+
+.title {
+  @include display-serif(clamp(2.6rem, 5.6vw, 5.2rem), 1);
+  max-width: 18ch;
+}
+
+.lede {
+  @include body-text(1.125rem, $c-pitch);
+  max-width: 60ch;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1.4fr;
+  width: 100%;
+  margin-top: 28px;
+  @include hairline-y;
+
+  @include tablet-down {
+    grid-template-columns: 1fr;
+  }
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px 24px 22px 0;
+
+    & + div {
+      padding-left: 24px;
+      border-left: 1px solid $c-line;
+
+      @include tablet-down {
+        padding-left: 0;
+        border-left: 0;
+        border-top: 1px solid $c-line;
+      }
+    }
+  }
+
+  dt {
+    @include eyebrow(10px, $c-muted);
+  }
+
+  dd {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: $c-text;
+  }
+}
+
+.linkButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.linkButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding-inline: 14px;
+  border-radius: $radius-sharp;
+  border: 1px solid $c-line-strong;
+  font-size: 0.8125rem;
+  transition:
+    background $dur-base $ease,
+    color $dur-base $ease;
+  @include focus-ring(3px);
+
+  @include hover {
+    background: $c-text;
+    color: $c-bg;
+  }
+}
+
+.linkPending {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding-inline: 14px;
+  border: 1px dashed $c-line-mid;
+  border-radius: $radius-sharp;
+  font-size: 0.8125rem;
+  color: $c-muted;
+}
+
+// ---- Visual ----------------------------------------------------------------------
+.visual {
+  margin-top: clamp(48px, 6vw, 80px);
+}
+
+// ---- Case sections -----------------------------------------------------------------
+.section {
+  margin-top: clamp(88px, 9vw, 136px);
+}
+
+.sectionGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 28px clamp(40px, 6vw, 104px);
+  margin-top: clamp(36px, 4vw, 56px);
+
+  @include tablet-down {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sectionTitle {
+  @include display-serif($fs-display-md, 1.04);
+}
+
+.sectionBody {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  p {
+    @include body-text(1.0625rem, $c-body);
+    max-width: 60ch;
+  }
+}
+
+.stackStrip {
+  border-left: 2px solid $c-accent;
+  padding-left: 14px;
+  font-family: $font-mono;
+  font-size: 12px !important;
+  letter-spacing: 0.04em;
+  color: $c-text !important;
+}
+
+.practice {
+  display: flex;
+  flex-direction: column;
+  @include hairline-top;
+
+  li {
+    padding: 16px 0;
+    @include hairline-bottom;
+    color: $c-text;
+    font-size: 1rem;
+  }
+}
+
+// ---- Next project ------------------------------------------------------------------
+.nextNav {
+  margin-top: clamp(88px, 9vw, 136px);
+}
+
+.next {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px 24px;
+  padding-block: 32px;
+  @include hairline-y;
+  @include focus-ring(-2px);
+}
+
+.nextLabel {
+  grid-column: 1 / -1;
+  @include eyebrow(10px, $c-muted);
+}
+
+.nextTitle {
+  @include display-serif(clamp(1.8rem, 3.6vw, 3rem), 1.05);
+  transition: color $dur-base $ease;
+
+  @include group-hover(".next") {
+    color: $c-accent;
+  }
+}
+
+.nextArrow {
+  transition: transform $dur-base $ease;
+
+  @include group-hover(".next") {
+    transform: translate(4px, -4px);
+  }
+}

@@ -1,0 +1,73 @@
+@use "../../styles/core" as *;
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  font-family: $font-sans;
+  font-size: 0.875rem;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  @include focus-ring(3px);
+}
+
+.label {
+  // Fixed-width digits keep scramble jitter subtle
+  font-variant-numeric: tabular-nums;
+}
+
+// ---- Solid: sharp rectangle that inverts -----------------------------------
+.solid {
+  padding-inline: 22px;
+  border-radius: $radius-sharp;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: $c-surface;
+  color: $c-text;
+  transition:
+    background $dur-base $ease,
+    color $dur-base $ease,
+    border-color $dur-base $ease;
+
+  @include hover {
+    background: $c-text;
+    border-color: $c-text;
+    color: $c-bg;
+  }
+}
+
+// ---- Ghost: bottom hairline + icon box -------------------------------------
+.ghost {
+  position: relative;
+  padding: 0 4px 0 14px;
+  border-bottom: 1px solid $c-line-strong;
+  color: $c-text;
+  background: transparent;
+  transition:
+    color $dur-base $ease,
+    background $dur-base $ease,
+    border-color $dur-base $ease;
+
+  @include hover {
+    color: $c-accent;
+    background: $c-accent-tint;
+    border-color: $c-accent;
+  }
+}
+
+.iconBox {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid $c-line-mid;
+  border-radius: $radius-sharp;
+  transition:
+    border-color $dur-base $ease,
+    transform $dur-base $ease;
+
+  @include group-hover(".ghost") {
+    border-color: rgba(232, 93, 42, 0.5);
+    transform: translate(2px, -2px);
+  }
+}

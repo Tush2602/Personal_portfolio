@@ -1,0 +1,93 @@
+@use "../../styles/core" as *;
+
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+.inner {
+  @include container;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-block: 28px;
+  @include hairline-top;
+}
+
+.name {
+  font-family: $font-serif;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+
+  @include mobile {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+}
+
+.link {
+  @include eyebrow(10px, $c-body);
+  transition: color $dur-base $ease;
+  @include focus-ring(3px);
+
+  @include hover {
+    color: $c-text;
+  }
+}
+
+.top {
+  @include reset-button;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid $c-line-strong;
+  color: $c-text;
+  transition:
+    background $dur-base $ease,
+    color $dur-base $ease,
+    border-color $dur-base $ease;
+  @include focus-ring(3px);
+
+  @include hover {
+    background: $c-text;
+    color: $c-bg;
+  }
+}
+
+.legal {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding-block: 16px 28px;
+  @include hairline-top;
+
+  p {
+    @include eyebrow(9.5px, $c-muted);
+  }
+
+  // Keep clear of the fixed MOTION toggle
+  @include mobile {
+    padding-bottom: 72px;
+  }
+}

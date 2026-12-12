@@ -1,0 +1,38 @@
+@use "../../styles/core" as *;
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: $font-sans;
+  font-size: 0.9375rem;
+  color: $c-text;
+  transition:
+    color $dur-base $ease,
+    border-color $dur-base $ease;
+  @include focus-ring(4px);
+}
+
+.underline {
+  padding-bottom: 5px;
+  border-bottom: 1px solid $c-line-strong;
+
+  @include hover {
+    border-color: $c-accent;
+  }
+}
+
+.plain {
+  @include hover {
+    color: $c-accent;
+  }
+}
+
+.icon {
+  flex: none;
+  transition: transform $dur-base $ease;
+
+  @include group-hover(".link") {
+    transform: translate(2px, -2px);
+  }
+}

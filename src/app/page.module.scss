@@ -1,0 +1,12 @@
+// TEMPORARY SCAFFOLD STYLES — removed in Batch 3.
+@use "../styles/core" as *;
+
+.section {
+  min-height: 80vh;
+  @include section-space(true, false);
+}
+
+.display {
+  @include display-serif($fs-display-lg, 1.02);
+  margin-top: 64px;
+}

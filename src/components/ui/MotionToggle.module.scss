@@ -1,0 +1,66 @@
+@use "../../styles/core" as *;
+
+.toggle {
+  @include reset-button;
+  position: fixed;
+  right: 22px;
+  bottom: 20px;
+  z-index: $z-toggle;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 13px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(10, 10, 10, 0.88);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition:
+    border-color $dur-base $ease,
+    background $dur-base $ease;
+  @include focus-ring(3px);
+
+  @include hover {
+    border-color: $c-line-strong;
+    background: rgba(18, 18, 18, 0.94);
+  }
+
+  @include mobile {
+    right: 14px;
+    bottom: 14px;
+  }
+}
+
+.dot {
+  @include accent-dot(6px);
+  transition:
+    background $dur-base $ease,
+    box-shadow $dur-base $ease;
+
+  @include motion-off {
+    background: $c-muted;
+    box-shadow: none;
+  }
+}
+
+.label {
+  @include eyebrow(10px, $c-text);
+  white-space: nowrap;
+}
+
+// Label switches purely from the html attribute → correct before hydration.
+.off {
+  display: none;
+}
+
+:global(html[data-motion="off"]) {
+  .on {
+    display: none;
+  }
+  .off {
+    display: inline;
+  }
+  .label {
+    color: $c-body;
+  }
+}

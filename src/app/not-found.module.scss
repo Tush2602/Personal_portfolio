@@ -1,0 +1,67 @@
+@use "../styles/core" as *;
+
+.wrap {
+  @include container;
+  min-height: 80svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 32px;
+  padding-top: 140px;
+  padding-bottom: 80px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  @include eyebrow(10px, $c-body);
+}
+
+.dot {
+  @include accent-dot(6px);
+}
+
+.title {
+  @include display-serif(clamp(3rem, 8vw, 7rem), 0.98);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.primary,
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding-inline: 20px;
+  border-radius: $radius-sharp;
+  font-size: 0.875rem;
+  transition:
+    background $dur-base $ease,
+    color $dur-base $ease;
+  @include focus-ring(3px);
+}
+
+.primary {
+  background: $c-text;
+  color: $c-bg;
+
+  @include hover {
+    background: $c-accent;
+  }
+}
+
+.ghost {
+  border: 1px solid $c-line-strong;
+
+  @include hover {
+    background: $c-text;
+    color: $c-bg;
+  }
+}

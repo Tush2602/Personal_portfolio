@@ -1,0 +1,201 @@
+@use "../../styles/core" as *;
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  overflow: clip; // dispersing particles never cause horizontal scroll
+  overflow-clip-margin: 0 0 0 0;
+}
+
+.inner {
+  @include container;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100svh;
+  padding-top: 92px;
+  padding-bottom: 28px;
+
+  @include mobile {
+    padding-top: 80px;
+  }
+}
+
+// ---- Telemetry rows ----------------------------------------------------------
+.telemetryTop,
+.telemetryBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.telemetryTop {
+  @include mobile {
+    justify-content: center;
+    text-align: center;
+    p:last-child {
+      display: none;
+    }
+  }
+}
+
+.telemetryBottom {
+  margin-top: auto;
+  padding-top: 40px;
+
+  @include mobile {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+.telemetryItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  @include eyebrow(10px, $c-muted);
+}
+
+.center {
+  @include tablet-down {
+    display: none;
+  }
+}
+
+.dot {
+  @include accent-dot(5px);
+}
+
+.dotSmall {
+  @include accent-dot(4px);
+}
+
+.accent {
+  color: $c-accent;
+}
+
+// ---- Left margin column -------------------------------------------------------
+.margin {
+  position: absolute;
+  left: $gutter;
+  top: 44%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+
+  @media (max-width: 1199px) {
+    display: none;
+  }
+}
+
+.marginIndex {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  @include eyebrow(10px, $c-text);
+}
+
+.marginList {
+  display: flex;
+  gap: 12px;
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  li {
+    @include eyebrow(10px, $c-muted);
+  }
+}
+
+.plus {
+  @include eyebrow(12px, $c-accent);
+  line-height: 1.2;
+}
+
+// ---- Centre stage ---------------------------------------------------------------
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.portrait {
+  position: relative;
+  // Fit the full composition above the fold where possible.
+  width: max(280px, min(540px, 84vw, calc((100svh - 330px) * 0.8)));
+}
+
+.caption {
+  position: relative;
+  z-index: 3;
+  margin-top: -10.4rem;
+  // Dark backing band so the caption stays legible over the photo.
+  padding: 7px 28px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(5, 5, 5, 0.82) 14%,
+    rgba(5, 5, 5, 0.82) 86%,
+    transparent
+  );
+  @include eyebrow(10px, #d6d4cc);
+  text-align: center;
+  text-shadow: 0 1px 8px rgba(5, 5, 5, 0.9);
+  cursor: default;
+
+  @include mobile {
+    margin-top: -6.4rem;
+    max-width: 94vw;
+    padding: 6px 14px;
+    font-size: 8.5px;
+    letter-spacing: 0.08em;
+  }
+}
+
+.name {
+  position: relative;
+  z-index: 3;
+  margin-top: 0.06em;
+  @include display-serif($fs-hero, 0.92);
+  text-align: center;
+  white-space: nowrap;
+  text-shadow:
+    0 2px 30px rgba(5, 5, 5, 0.85),
+    0 0 2px rgba(5, 5, 5, 0.6);
+  will-change: transform;
+
+  @include mobile {
+    font-size: clamp(3.4rem, 17vw, 4.6rem);
+  }
+}
+
+// ---- Pitch & CTAs -------------------------------------------------------------
+.pitch {
+  max-width: 62ch;
+  margin-top: 22px;
+  text-align: center;
+  @include body-text(1rem, $c-pitch);
+  text-wrap: balance;
+
+  @include mobile {
+    font-size: 0.9375rem;
+  }
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 26px;
+}

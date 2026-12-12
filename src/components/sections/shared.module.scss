@@ -1,0 +1,123 @@
+// Shared section primitives — imported by every homepage section module.
+@use "../../styles/core" as *;
+
+.section {
+  position: relative;
+  // Top padding only — consecutive sections would otherwise double the gap.
+  @include section-space(true, false);
+}
+
+.container {
+  @include container;
+}
+
+.body {
+  margin-top: clamp(48px, 6vw, 88px);
+}
+
+// ---- Typography -------------------------------------------------------------
+.display {
+  @include display-serif($fs-display-lg, 1.02);
+}
+
+.displayMd {
+  @include display-serif($fs-display-md, 1.04);
+}
+
+.title {
+  @include display-serif($fs-title, 1.08);
+}
+
+.lead {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: $c-text;
+}
+
+.text {
+  @include body-text(1rem, $c-body);
+}
+
+.eyebrow {
+  @include eyebrow(10px, $c-muted);
+}
+
+.eyebrowLight {
+  @include eyebrow(10px, $c-text);
+}
+
+.accent {
+  color: $c-accent;
+}
+
+// ---- Layout -------------------------------------------------------------------
+.introSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 32px 64px;
+
+  @include tablet-down {
+    grid-template-columns: 1fr;
+  }
+}
+
+.blurb {
+  @include body-text(1rem, $c-body);
+  max-width: 46ch;
+  justify-self: end;
+
+  @include tablet-down {
+    justify-self: start;
+  }
+}
+
+.blurbStack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  justify-self: end;
+  max-width: 46ch;
+
+  @include tablet-down {
+    justify-self: start;
+  }
+}
+
+// Mono tags row: "MATHEMATICAL RIGOR. · FIRST-PRINCIPLES ML. · …"
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+
+  li {
+    @include eyebrow(10px, $c-body);
+  }
+}
+
+// Hairline strip with vertical dividers (1px gap technique)
+.strip {
+  display: grid;
+  gap: 1px;
+  background: $c-line;
+  @include hairline-y;
+}
+
+.stripCell {
+  background: $c-bg;
+  padding: 36px 28px;
+
+  @include mobile {
+    padding: 28px 4px;
+  }
+}
+
+// Mini stat: large serif value with amber suffix
+.stat {
+  font-family: $font-serif;
+  font-size: $fs-stat;
+  line-height: 1;
+  letter-spacing: $tracking-display;
+  color: $c-text;
+}

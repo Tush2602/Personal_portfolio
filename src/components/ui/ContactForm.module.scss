@@ -1,0 +1,129 @@
+@use "../../styles/core" as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 24px;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.label {
+  @include eyebrow(10px, $c-body);
+}
+
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid $c-line-strong;
+  border-radius: 0;
+  background: transparent;
+  color: $c-text;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color $dur-base $ease;
+  appearance: none;
+
+  &:focus-visible,
+  &:focus {
+    border-color: $c-accent;
+  }
+
+  &[aria-invalid="true"] {
+    border-color: #d9534f;
+  }
+
+  option {
+    background: $c-surface;
+    color: $c-text;
+  }
+}
+
+select.input {
+  cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, $c-body 50%),
+    linear-gradient(135deg, $c-body 50%, transparent 50%);
+  background-position:
+    calc(100% - 10px) 50%,
+    calc(100% - 5px) 50%;
+  background-size:
+    5px 5px,
+    5px 5px;
+  background-repeat: no-repeat;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 140px;
+  line-height: 1.6;
+}
+
+.error {
+  font-size: 0.8125rem;
+  color: #ef8a80;
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 6px;
+}
+
+.submit {
+  @include reset-button;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  padding-inline: 24px;
+  border-radius: $radius-sharp;
+  background: $c-text;
+  color: $c-bg;
+  font-size: 0.9375rem;
+  transition: background $dur-base $ease;
+  @include focus-ring(3px);
+
+  @include hover {
+    background: $c-accent;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+}
+
+.status {
+  @include body-text(0.875rem, $c-muted);
+
+  a {
+    color: $c-text;
+    text-decoration: underline;
+  }
+}

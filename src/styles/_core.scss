@@ -1,0 +1,4 @@
+// Single entry point for SCSS modules:
+//   @use "../../styles/core" as *;
+@forward "tokens";
+@forward "mixins";
