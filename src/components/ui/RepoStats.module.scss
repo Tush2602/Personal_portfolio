@@ -1,0 +1,13 @@
+@use "../../styles/core" as *;
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 14px;
+  @include eyebrow(10px, $c-muted);
+
+  span:first-child {
+    color: $c-body;
+  }
+}

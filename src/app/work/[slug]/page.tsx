@@ -6,6 +6,7 @@ import { getProject, projects, type Project } from "@/data/projects";
 import { siteConfig, socials } from "@/data/site";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ProjectFrame } from "@/components/ui/ProjectFrame";
+import { RepoStats } from "@/components/ui/RepoStats";
 import { NextChapterSection } from "@/components/sections/NextChapterSection";
 import styles from "./page.module.scss";
 
@@ -87,6 +88,7 @@ export default async function CaseStudyPage({ params }: Params) {
           </dl>
 
           <ProjectLinks project={project} />
+          <RepoStats project={project} />
         </header>
 
         <div className={styles.visual}>

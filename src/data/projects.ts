@@ -1,8 +1,8 @@
 /**
  * CORE PROJECTS — from Tushar's questionnaire answers (Dec 2026).
  *
- * PENDING items are marked: project links (URLs not supplied yet) and
- * screenshots (null → the built-in diagram is shown).
+ * PENDING items are marked: screenshots (null → the built-in diagram is shown)
+ * and SpiralNet's repository (goes public when the project is complete).
  */
 
 export type ProjectCategory =
@@ -71,7 +71,7 @@ export const projects: Project[] = [
     highlight: "NDCG@10 0.1203 · +79.9% vs SVD · coverage 0.63% → 17.92%",
     previewLabel: "cinemate-v2 · two-tower",
     previewKind: "recommender",
-    screenshot: null, // PENDING — recommendation interface with personalized results and posters
+    screenshot: "/images/projects/cinemate.svg", // illustration — swap for a real screenshot when available
     stack: ["Python", "PyTorch", "DistilBERT", "Hugging Face Transformers", "FastAPI", "Streamlit", "SQLite", "Docker"],
     problem:
       "Traditional recommendation systems often over-recommend popular titles and provide limited exposure to less-discovered movies.",
@@ -93,8 +93,8 @@ export const projects: Project[] = [
     period: "March 2026 – May 2026",
     status: "Deployed",
     links: [
-      { label: "GitHub repository", href: null }, // PENDING URL
-      { label: "Live demo", href: null }, // PENDING URL
+      { label: "GitHub repository", href: "https://github.com/Tush2602/CineMate-V2" },
+      { label: "Live demo", href: "https://huggingface.co/spaces/Tush2602/cinemate" },
     ],
   },
   {
@@ -110,7 +110,7 @@ export const projects: Project[] = [
     highlight: "RMSE 6.473 vs 7.632 baseline · 1,679 trading days · 94 tests",
     previewLabel: "volwatch · nifty 50",
     previewKind: "volatility",
-    screenshot: null, // PENDING — Streamlit dashboard with forecasts and model comparisons
+    screenshot: "/images/projects/volwatch.svg", // illustration — swap for a real screenshot when available
     stack: [
       "Python",
       "Pandas",
@@ -148,9 +148,9 @@ export const projects: Project[] = [
     period: "October 2026 – November 2026",
     status: "Deployed API and dashboard; nightly orchestration currently runs locally.",
     links: [
-      { label: "GitHub repository", href: null }, // PENDING URL
-      { label: "Dashboard", href: null }, // PENDING URL
-      { label: "API documentation", href: null }, // PENDING URL
+      { label: "GitHub repository", href: "https://github.com/Tush2602/VolWatch" },
+      { label: "Dashboard", href: "https://hbuetb5899qmcggnj9srpe.streamlit.app/" },
+      { label: "API documentation", href: "https://volwatch-api.onrender.com/docs" },
     ],
   },
   {
@@ -166,7 +166,7 @@ export const projects: Project[] = [
     highlight: "ROC-AUC 0.84 · 90.1% recall · KS-test drift detection",
     previewLabel: "churn-pipeline · fastapi",
     previewKind: "pipeline",
-    screenshot: null, // PENDING — pipeline architecture diagram from the repository
+    screenshot: "/images/projects/production-ml-pipeline.svg", // illustration — swap for a real screenshot when available
     stack: ["Python", "Scikit-learn", "Pandas", "NumPy", "SciPy", "FastAPI", "Pydantic", "Docker", "Render"],
     problem:
       "Predict customer churn and identify changes in incoming data that may affect model reliability.",
@@ -188,8 +188,11 @@ export const projects: Project[] = [
     period: "December 2025 – February 2026",
     status: "Deployed",
     links: [
-      { label: "GitHub repository", href: null }, // PENDING URL
-      { label: "Live API documentation", href: null }, // PENDING URL
+      {
+        label: "GitHub repository",
+        href: "https://github.com/Tush2602/Production-ML-Pipeline-with-Drift-Monitoring-Auto-Retraining-Scalable-Deployment",
+      },
+      { label: "Live API documentation", href: "https://production-ml-pipeline-with-drift-txr3.onrender.com/docs" },
     ],
   },
   {
@@ -205,7 +208,7 @@ export const projects: Project[] = [
     highlight: "NumPy only · gradient-checked backprop",
     previewLabel: "spiralnet · numpy",
     previewKind: "spiral",
-    screenshot: null, // PENDING — decision boundary comparison and training loss plots
+    screenshot: "/images/projects/spiralnet.svg", // illustration — swap for a real screenshot when available
     stack: ["Python", "NumPy", "Matplotlib"],
     problem:
       "Demonstrate why linear models struggle with non-linearly separable data and how neural networks learn complex decision boundaries.",
@@ -221,7 +224,7 @@ export const projects: Project[] = [
     results: [{ value: "~52%", label: "Logistic regression test accuracy — the linear baseline the network is built to beat" }],
     resultsNote: "The deep network performs substantially better on the same split.",
     role: "Individual project.",
-    status: "Ongoing",
+    status: "In progress — expected completion by 31 December 2026",
     links: [],
     linkNote: "Repository goes public once the project is complete.",
   },
@@ -238,7 +241,7 @@ export const projects: Project[] = [
     highlight: "From scratch · 6 layers · 8 heads · d_model 512",
     previewLabel: "akharformer · en → hi",
     previewKind: "transformer",
-    screenshot: null, // PENDING — architecture diagram or TensorBoard loss curves
+    screenshot: "/images/projects/akharformer.svg", // illustration — swap for a real screenshot when available
     stack: ["Python", "PyTorch", "Hugging Face Datasets", "Tokenizers", "TensorBoard", "tqdm"],
     problem:
       "Explore neural machine translation by implementing and training the core Transformer architecture rather than relying on pre-built implementations.",
@@ -259,7 +262,8 @@ export const projects: Project[] = [
     ],
     role: "Individual project.",
     period: "August 2026",
-    links: [{ label: "GitHub repository", href: null }], // PENDING URL
+    status: "Architecture implemented; full training deferred to the future (GPU, RAM, kernel-crash and training-time limits)",
+    links: [{ label: "GitHub repository", href: "https://github.com/Tush2602/AkharFormer" }],
   },
 ];
 

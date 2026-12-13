@@ -10,6 +10,8 @@ export const primaryNav: NavItem[] = [
   { label: "Skills", href: "/#foundations" },
   { label: "Journey", href: "/#interlude" },
 ];
+// The AI assistant is reached through the floating launcher (ChatLauncher),
+// so it is deliberately not repeated in the navbar.
 
 /** Mobile drawer adds direct page routes beneath the anchors. */
 export const drawerNav: NavItem[] = [

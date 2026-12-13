@@ -127,3 +127,15 @@ select.input {
     text-decoration: underline;
   }
 }
+
+// Turnstile widget — collapses to nothing while Cloudflare runs invisibly.
+.captcha {
+  &:empty {
+    display: none;
+  }
+}
+
+.privacy {
+  @include body-text(0.8125rem, $c-muted);
+  max-width: 62ch;
+}

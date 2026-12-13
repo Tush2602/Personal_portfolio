@@ -1,0 +1,19 @@
+@use "../../styles/core" as *;
+
+.page {
+  @include container;
+  margin-top: clamp(56px, 7vw, 96px);
+  padding-bottom: clamp(96px, 10vw, 144px);
+}
+
+.note {
+  @include body-text(0.8125rem, $c-muted);
+  max-width: 78ch;
+  margin-top: 18px;
+
+  a {
+    color: $c-body;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

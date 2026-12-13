@@ -31,7 +31,15 @@ export function ProjectFrame({ project, chrome = true, sizes = "(max-width: 1023
       )}
       <div className={styles.viewport}>
         {project.screenshot ? (
-          <Image src={project.screenshot} alt={`${project.shortTitle} screenshot`} fill sizes={sizes} className={styles.img} />
+          <Image
+            src={project.screenshot}
+            alt={`${project.shortTitle} ${project.screenshot.endsWith(".svg") ? "illustration" : "screenshot"}`}
+            fill
+            sizes={sizes}
+            className={styles.img}
+            // Static SVG illustrations are served as-is (rendered via <img>, so they can't run scripts).
+            unoptimized={project.screenshot.endsWith(".svg")}
+          />
         ) : (
           <ProjectPreview kind={project.previewKind} />
         )}

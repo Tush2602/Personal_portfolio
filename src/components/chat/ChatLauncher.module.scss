@@ -1,0 +1,173 @@
+@use "../../styles/core" as *;
+
+/* ---------------------------------------------------------- launcher */
+
+.launcher {
+  @include reset-button;
+  position: fixed;
+  right: 22px;
+  bottom: 64px; // sits just above the MOTION toggle
+  z-index: $z-toggle;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: $c-text;
+  color: $c-accent;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  transition:
+    background $dur-base $ease,
+    color $dur-base $ease,
+    opacity $dur-base $ease,
+    visibility $dur-base $ease,
+    transform $dur-slow $ease;
+  @include focus-ring(3px);
+
+  @include hover {
+    background: $c-accent;
+    color: $c-bg;
+  }
+
+  &[data-open="true"] {
+    background: $c-elevated;
+    color: $c-text;
+    border: 1px solid $c-line-strong;
+  }
+
+  @include mobile {
+    right: 12px;
+    bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+    width: 44px;
+    height: 44px;
+
+    // Like the MOTION dot: out of the way of the hero buttons at the very top.
+    &[data-at-top="true"]:not([data-open="true"]) {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    &[data-open="true"] {
+      display: none; // the sheet has its own close button
+    }
+  }
+}
+
+/* Label: hidden by default, slides out to the left on hover / keyboard focus. */
+.label {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  padding: 8px 14px;
+  border-radius: $radius-pill;
+  background: $c-text;
+  color: $c-bg;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(8px, -50%);
+  transition:
+    opacity $dur-fast $ease,
+    transform $dur-base $ease;
+
+  .launcher:focus-visible &,
+  .launcher[data-open="false"]:hover & {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+
+  @include mobile {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------- panel */
+
+.panel {
+  position: fixed;
+  right: 22px;
+  bottom: 122px; // just above the launcher
+  z-index: $z-drawer;
+  display: flex;
+  flex-direction: column;
+  width: min(420px, calc(100vw - 44px));
+  height: min(600px, calc(100dvh - 208px)); // top edge stays clear of the navbar
+  border: 1px solid $c-line-strong;
+  background: $c-surface;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+
+  &[hidden] {
+    display: none;
+  }
+
+  @include mobile {
+    inset: 0;
+    width: auto;
+    height: auto;
+    border: 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid $c-line;
+
+  @include mobile {
+    padding-top: calc(16px + env(safe-area-inset-top, 0px));
+  }
+}
+
+.title {
+  font-family: $font-serif;
+  font-size: 1.375rem;
+  line-height: 1.1;
+  color: $c-text;
+}
+
+.sub {
+  margin-top: 4px;
+  @include eyebrow(10px, $c-muted);
+}
+
+.headActions {
+  display: flex;
+  gap: 8px;
+}
+
+.iconLink {
+  @include reset-button;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid $c-line-strong;
+  color: $c-text;
+  transition: background $dur-base $ease;
+  @include focus-ring(2px);
+
+  @include hover {
+    background: $c-elevated;
+  }
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+}
+
+.note {
+  padding: 8px 20px 10px;
+  border-top: 1px solid $c-line;
+  background: $c-bg;
+  @include body-text(0.6875rem, $c-muted);
+}

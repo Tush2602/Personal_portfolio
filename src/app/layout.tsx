@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { AppProviders } from "@/components/layout/AppProviders";
+import { StatsBeacon } from "@/components/layout/StatsBeacon";
 import { MOTION_BOOT_SCRIPT } from "@/context/MotionContext";
 import { siteConfig, socialList } from "@/data/site";
 import { certifications, interests, profile, recognition } from "@/data/profile";
@@ -142,6 +144,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </main>
         </AppProviders>
+        {/* Vercel Web Analytics — cookieless page views; inactive until enabled on a Vercel deployment. */}
+        <Analytics />
+        <StatsBeacon />
       </body>
     </html>
   );

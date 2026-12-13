@@ -6,6 +6,7 @@ import { SmoothScrollProvider } from "./SmoothScrollProvider";
 import { FloatingNavbar } from "./FloatingNavbar";
 import { Footer } from "./Footer";
 import { MotionToggle } from "@/components/ui/MotionToggle";
+import { ChatLauncher } from "@/components/chat/ChatLauncher";
 
 /**
  * Client-side shell: motion state → smooth scroll → persistent chrome.
@@ -19,6 +20,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
         {children}
         <Footer />
         <MotionToggle />
+        <ChatLauncher />
       </SmoothScrollProvider>
     </MotionProvider>
   );

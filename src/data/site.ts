@@ -9,7 +9,7 @@
  * Production URL, resolved at build time (no trailing slash):
  *   1. NEXT_PUBLIC_SITE_URL — set this in Vercel once a custom domain exists
  *   2. Vercel's own production domain (system env var, set automatically)
- *   3. Fallback placeholder for local builds
+ *   3. The custom domain (also used for local builds and the AI assistant's links)
  */
 function resolveSiteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL;
@@ -17,7 +17,7 @@ function resolveSiteUrl(): string {
   const vercel =
     process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_PROJECT_PRODUCTION_URL;
   if (vercel) return `https://${vercel}`;
-  return "https://tushar-joshi.vercel.app";
+  return "https://tushar-joshi.online";
 }
 
 export const siteConfig = {
@@ -70,27 +70,26 @@ export const socials: Record<SocialKey, SocialLink> = {
   resume: {
     key: "resume",
     label: "Resume",
-    // PENDING — drop the PDF at /public/resume/Tushar-Joshi-Resume.pdf, then set placeholder: false
     href: "/resume/Tushar-Joshi-Resume.pdf",
-    placeholder: true,
+    placeholder: false,
   },
   kaggle: {
     key: "kaggle",
     label: "Kaggle",
-    href: "", // PENDING — Kaggle profile URL
-    placeholder: true,
+    href: "https://www.kaggle.com/tush2602",
+    placeholder: false,
   },
   huggingface: {
     key: "huggingface",
     label: "Hugging Face",
-    href: "", // PENDING — Hugging Face profile URL
-    placeholder: true,
+    href: "https://huggingface.co/Tush2602",
+    placeholder: false,
   },
   x: {
     key: "x",
     label: "X",
-    href: "", // PENDING — X (Twitter) profile URL
-    placeholder: true,
+    href: "https://x.com/Tush2602Joshi",
+    placeholder: false,
   },
 };
 
@@ -111,7 +110,9 @@ export const socialList: SocialLink[] = [
 export const hasResume = !socials.resume.placeholder;
 
 /**
- * Contact form endpoint. Empty = frontend-only mode (validates, then opens the
- * visitor's mail client). Set to a Formspree URL or "/api/contact" later.
+ * Contact form endpoint (src/app/api/contact/route.ts). Empty = frontend-only
+ * mode (validates, then opens the visitor's mail client). The form also falls
+ * back to the mail client when the server reports it isn't configured (503),
+ * so the site works before the email env vars exist — see .env.example.
  */
-export const contactFormEndpoint = "";
+export const contactFormEndpoint = "/api/contact";

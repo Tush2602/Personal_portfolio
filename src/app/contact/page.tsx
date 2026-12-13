@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { CopyEmail } from "@/components/ui/CopyEmail";
 import { ContactForm } from "@/components/ui/ContactForm";
+import { ArrowLink } from "@/components/ui/ArrowLink";
 import styles from "./page.module.scss";
 
 export const metadata: Metadata = {
@@ -60,7 +61,11 @@ export default function ContactPage() {
           </>
         }
         intro="Whether it's a Machine Learning internship, research collaboration, technical discussion or an interesting project, I'd love to connect. I'm always open to exchanging ideas, learning from others and exploring opportunities to build something meaningful."
-      />
+      >
+        <ArrowLink href="/ask" arrow="right">
+          Quick question? Ask the AI assistant
+        </ArrowLink>
+      </PageHeader>
 
       <div className={styles.page}>
         <section className={styles.direct} aria-labelledby="direct-title">

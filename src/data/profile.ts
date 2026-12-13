@@ -50,7 +50,15 @@ export const profile = {
   graduation: "Graduating 2028 · available for summer internships",
 } as const;
 
-export const coursework: string[] = ["Probability", "Statistics", "Optimization Algorithms", "Linear Algebra"];
+export const coursework: string[] = [
+  "Machine Learning",
+  "Deep Learning",
+  "Artificial Intelligence",
+  "Probability",
+  "Statistics",
+  "Optimization Algorithms",
+  "Linear Algebra",
+];
 
 export const interests: string[] = [
   "Machine Learning",
@@ -134,7 +142,7 @@ export const skillGroups: SkillGroup[] = [
   {
     id: "data",
     label: "Data & Visualization",
-    items: ["NumPy", "Pandas", "Matplotlib", "Seaborn", "Plotly", "Power BI", "Tableau", "Excel"],
+    items: ["NumPy", "Pandas", "SciPy", "Matplotlib", "Seaborn", "Plotly", "Power BI", "Tableau", "Excel"],
   },
   {
     id: "eng",
@@ -147,8 +155,11 @@ export const skillGroups: SkillGroup[] = [
       "MySQL",
       "MongoDB",
       "PostgreSQL",
+      "SQLite",
       "MLflow",
       "Prefect",
+      "GitHub Actions",
+      "pytest",
       "MLOps",
       "REST APIs",
       "Database Management",
@@ -227,7 +238,7 @@ export const recognition: Recognition[] = [
   {
     year: "2024–25",
     title: "Reliance Foundation Undergraduate Scholarship",
-    detail: "Scholarship recipient.",
+    detail: "Merit scholarship for academic excellence.",
     kind: "Scholarship",
   },
   {
