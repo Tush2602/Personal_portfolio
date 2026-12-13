@@ -193,6 +193,7 @@ function ProjectLinks({ project }: { project: Project }) {
       {real.map((l) => (
         <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className={styles.linkButton}>
           {l.label} <ArrowUpRight size={14} strokeWidth={1.6} aria-hidden="true" />
+          <span className="sr-only"> (opens in new tab)</span>
         </a>
       ))}
       {real.length === 0 && (
@@ -200,6 +201,7 @@ function ProjectLinks({ project }: { project: Project }) {
           {project.linkNote && <p className={styles.linkNote}>{project.linkNote}</p>}
           <a href={socials.github.href} target="_blank" rel="noopener noreferrer" className={styles.linkButton}>
             More on GitHub <ArrowUpRight size={14} strokeWidth={1.6} aria-hidden="true" />
+            <span className="sr-only"> (opens in new tab)</span>
           </a>
         </>
       )}

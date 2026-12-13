@@ -34,6 +34,7 @@ export function ArrowLink({ href, children, variant = "underline", arrow = "up-r
     return (
       <a href={href} className={cls} {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
         {content}
+        {newTab && <span className="sr-only"> (opens in new tab)</span>}
       </a>
     );
   }

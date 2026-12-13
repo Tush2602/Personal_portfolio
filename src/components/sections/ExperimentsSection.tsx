@@ -95,11 +95,16 @@ export function ExperimentsSection() {
                         className={styles.stretched}
                       >
                         {e.title}
+                        <span className="sr-only">
+                          {e.href ? "" : " — GitHub profile"} (opens in new tab)
+                        </span>
                       </a>
                     </h3>
                     <p className={styles.desc}>{e.description}</p>
                     <span className={styles.inspect} aria-hidden="true">
-                      Inspect project <ArrowUpRight size={13} strokeWidth={1.6} />
+                      {/* Honest label until the project has its own URL (data/experiments.ts) */}
+                      {e.href ? "Inspect project" : "View GitHub profile"}{" "}
+                      <ArrowUpRight size={13} strokeWidth={1.6} />
                     </span>
                   </m.li>
                 );

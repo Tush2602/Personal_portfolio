@@ -46,7 +46,7 @@
   border-radius: $radius-pill;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid $c-line;
-  @include eyebrow(9px, $c-muted);
+  @include eyebrow(9px, $c-body); // body grey: muted fails contrast on the pill
   letter-spacing: 0.08em;
   text-transform: none;
 }

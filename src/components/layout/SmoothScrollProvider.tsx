@@ -143,6 +143,18 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     document.documentElement.style.overflow = "";
   }, []);
 
+  // ---- Recalculate scroll-linked positions once web fonts have swapped in ---
+  useEffect(() => {
+    if (typeof document === "undefined" || !document.fonts) return;
+    let cancelled = false;
+    document.fonts.ready.then(() => {
+      if (!cancelled) ScrollTrigger.refresh();
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   // ---- Hash handling on route change (e.g. /about → /#work) ---------------
   useEffect(() => {
     if (!ready) return;

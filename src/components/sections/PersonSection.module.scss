@@ -13,6 +13,11 @@
 
 .left {
   min-width: 0;
+
+  @include desktop {
+    grid-column: 1;
+    grid-row: 1;
+  }
 }
 
 .right {
@@ -23,12 +28,13 @@
   padding-top: 34px;
 
   @include desktop {
+    grid-column: 2;
+    grid-row: 1;
     position: sticky;
     top: 120px;
   }
 
   @include tablet-down {
-    order: -1;
     padding-top: 0;
   }
 }

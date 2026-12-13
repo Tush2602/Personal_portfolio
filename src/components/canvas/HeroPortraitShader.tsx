@@ -3,7 +3,6 @@
 import { useEffect, useRef, type RefObject } from "react";
 import * as THREE from "three";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useInView } from "@/hooks/useInView";
 import { createCanvas, createRenderer, cappedDpr, disposeScene, isMobileViewport } from "./webgl";
 import { rasterizePortraitFallback } from "./portraitSilhouette";
 import { portraitFragment, portraitVertex } from "./shaders/portrait";
@@ -26,9 +25,6 @@ interface Props {
 
 export default function HeroPortraitShader({ src, imageRef }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(wrapRef, { rootMargin: "0px" });
-  const inViewRef = useRef(inView);
-  inViewRef.current = inView;
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -45,6 +41,7 @@ export default function HeroPortraitShader({ src, imageRef }: Props) {
     }
 
     let disposed = false;
+    let kickRef: () => void = () => {};
     let raf = 0;
     let lastCleared = false;
 
@@ -136,13 +133,23 @@ export default function HeroPortraitShader({ src, imageRef }: Props) {
     };
 
     if (src) {
-      new THREE.TextureLoader().load(src, (tex) => {
+      // The lattice samples at most 130×160 cells, so a 384px-wide optimised
+      // copy (served by Next's image optimiser, ~30 KB) is plenty — no need to
+      // download the full-resolution original a second time.
+      const optimised = `/_next/image?url=${encodeURIComponent(src)}&w=384&q=75`;
+      const onLoad = (tex: THREE.Texture) => {
         const img = tex.image as HTMLImageElement;
         applyTexture(tex, img.naturalWidth || img.width, img.naturalHeight || img.height);
-      });
+        kickRef();
+      };
+      // Fall back to the original file if the optimiser is unavailable.
+      new THREE.TextureLoader().load(optimised, onLoad, undefined, () => new THREE.TextureLoader().load(src, onLoad));
     } else {
       rasterizePortraitFallback()
-        .then((c) => applyTexture(new THREE.CanvasTexture(c), c.width, c.height))
+        .then((c) => {
+          applyTexture(new THREE.CanvasTexture(c), c.width, c.height);
+          kickRef();
+        })
         .catch(() => {
           /* static image stays visible */
         });
@@ -162,14 +169,39 @@ export default function HeroPortraitShader({ src, imageRef }: Props) {
     const ro = new ResizeObserver(resize);
     ro.observe(wrap);
 
-    // ---- Scroll progress (GSAP ScrollTrigger, scrub) -----------------------
-    const hero = wrap.closest<HTMLElement>("[data-hero]") ?? wrap;
-    const st = ScrollTrigger.create({
-      trigger: hero,
-      start: "top top",
-      end: "bottom top",
-      scrub: true,
-    });
+    // ---- Visibility ------------------------------------------------------------
+    // ---- Loop state — declared BEFORE the observers below, because GSAP can
+    //      fire onUpdate synchronously while the ScrollTrigger is being created.
+    const t0 = performance.now();
+    let visible = true;
+    let progress = 0;
+    let running = false;
+
+    const shouldRun = () => !disposed && visible && progress > 0.001 && Boolean(material.uniforms.uTex.value);
+
+    const frame = () => {
+      if (!shouldRun()) {
+        running = false;
+        if (!lastCleared) {
+          renderer.clear(); // at rest the static photo is shown
+          lastCleared = true;
+        }
+        return;
+      }
+      lastCleared = false;
+      material.uniforms.uProgress.value = progress;
+      material.uniforms.uTime.value = (performance.now() - t0) / 1000;
+      renderer.render(scene, camera);
+      raf = requestAnimationFrame(frame);
+    };
+
+    // Starts the loop only while visible AND scrolled into the effect.
+    const kick = () => {
+      if (running || !shouldRun()) return;
+      running = true;
+      raf = requestAnimationFrame(frame);
+    };
+    kickRef = kick;
 
     const setImageOpacity = (p: number) => {
       const img = imageRef.current;
@@ -178,32 +210,39 @@ export default function HeroPortraitShader({ src, imageRef }: Props) {
       img.style.opacity = String(1 - k * k * (3 - 2 * k));
     };
 
-    // ---- Loop --------------------------------------------------------------
-    const t0 = performance.now();
-    const frame = () => {
-      raf = requestAnimationFrame(frame);
-      const p = st.progress;
-      setImageOpacity(p);
-      if (!inViewRef.current || !material.uniforms.uTex.value) return;
-      if (p <= 0.001) {
-        // Nothing to draw at rest — the static image is shown.
-        if (!lastCleared) {
-          renderer.clear();
-          lastCleared = true;
-        }
-        return;
-      }
-      lastCleared = false;
-      material.uniforms.uProgress.value = p;
-      material.uniforms.uTime.value = (performance.now() - t0) / 1000;
-      renderer.render(scene, camera);
-    };
-    raf = requestAnimationFrame(frame);
+    // ---- Visibility ------------------------------------------------------------
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        kick();
+      },
+      { rootMargin: "0px" },
+    );
+    io.observe(wrap);
+
+    // ---- Scroll progress (GSAP ScrollTrigger, scrub) -----------------------
+    const hero = wrap.closest<HTMLElement>("[data-hero]") ?? wrap;
+    const st = ScrollTrigger.create({
+      trigger: hero,
+      start: "top top",
+      end: "bottom top",
+      scrub: true,
+      // Opacity only changes when the scroll position does — not every frame.
+      onUpdate: (self) => {
+        progress = self.progress;
+        setImageOpacity(progress);
+        kick();
+      },
+    });
+    progress = st.progress;
+    setImageOpacity(progress);
+    kick();
 
     return () => {
       disposed = true;
       cancelAnimationFrame(raf);
       ro.disconnect();
+      io.disconnect();
       st.kill();
       if (imageRef.current) imageRef.current.style.opacity = "";
       disposeScene(scene, renderer);

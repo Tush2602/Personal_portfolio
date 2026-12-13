@@ -5,15 +5,28 @@
  * menu, contact page, JSON-LD, llms.txt) until its real URL is filled in.
  */
 
+/**
+ * Production URL, resolved at build time (no trailing slash):
+ *   1. NEXT_PUBLIC_SITE_URL — set this in Vercel once a custom domain exists
+ *   2. Vercel's own production domain (system env var, set automatically)
+ *   3. Fallback placeholder for local builds
+ */
+function resolveSiteUrl(): string {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL;
+  if (explicit) return explicit.replace(/\/$/, "");
+  const vercel =
+    process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  if (vercel) return `https://${vercel}`;
+  return "https://tushar-joshi.vercel.app";
+}
+
 export const siteConfig = {
   name: "Tushar Joshi",
   shortName: "TJ",
 
-  // Production domain (no trailing slash). Update after the first Vercel deploy
-  // or when a custom domain is added.
-  url: "https://tushar-joshi.vercel.app",
+  url: resolveSiteUrl(),
 
-  title: "Tushar Joshi — ML Engineering, Mathematical Modelling & Systems",
+  title: "Tushar Joshi — Machine Learning Engineer & Data Science Undergraduate",
   description:
     "Electrical Engineering undergraduate (Minor in AI) at Punjab Engineering College, Chandigarh, building machine learning, deep learning and AI systems—grounded in mathematics, experimentation and real engineering.",
   locale: "en_IN",
@@ -23,7 +36,7 @@ export const siteConfig = {
   // Hero portrait. If this file is missing, the hero shader generates a
   // studio silhouette fallback automatically.
   portrait: "/images/tushar-portrait.png",
-} as const;
+};
 
 export type SocialKey = "linkedin" | "github" | "email" | "resume" | "kaggle" | "huggingface" | "x";
 

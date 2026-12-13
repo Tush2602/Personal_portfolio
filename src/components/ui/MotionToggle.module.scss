@@ -25,9 +25,29 @@
     background: rgba(18, 18, 18, 0.94);
   }
 
+  // Phones: a compact dot-only button, hidden at the very top of the page
+  // (where the hero buttons sit at the bottom edge of small screens).
   @include mobile {
-    right: 14px;
-    bottom: 14px;
+    transition:
+      opacity $dur-base $ease,
+      visibility 0s linear 0s;
+
+    &[data-at-top="true"] {
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity $dur-base $ease,
+        visibility 0s linear $dur-base;
+    }
+
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    justify-content: center;
+    gap: 0;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 50%;
   }
 }
 
@@ -46,6 +66,10 @@
 .label {
   @include eyebrow(10px, $c-text);
   white-space: nowrap;
+
+  @include mobile {
+    @include visually-hidden;
+  }
 }
 
 // Label switches purely from the html attribute → correct before hydration.
@@ -62,5 +86,21 @@
   }
   .label {
     color: $c-body;
+  }
+}
+
+// Inline variant inside the mobile menu
+.menuToggle {
+  @include reset-button;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 8px;
+  @include eyebrow(10px, $c-text);
+  @include focus-ring(3px);
+
+  .on,
+  .off {
+    margin-left: -4px;
   }
 }

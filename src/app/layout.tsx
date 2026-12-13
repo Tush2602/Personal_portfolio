@@ -104,6 +104,16 @@ const personJsonLd = {
   sameAs: socialList.filter((s) => !s.placeholder && s.href.startsWith("http")).map((s) => s.href),
 };
 
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: siteConfig.name,
+  url: siteConfig.url,
+  description: siteConfig.description,
+  inLanguage: "en",
+  author: { "@type": "Person", name: profile.name },
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
@@ -116,6 +126,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT_SCRIPT }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
+        {/* Without JavaScript, scroll-reveal content must still be visible. */}
+        <noscript>
+          <style>{`[data-shown]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM-readable profile" />
       </head>
       <body>
@@ -123,7 +138,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <AppProviders>
-          <main id="main">{children}</main>
+          <main id="main" tabIndex={-1}>
+            {children}
+          </main>
         </AppProviders>
       </body>
     </html>

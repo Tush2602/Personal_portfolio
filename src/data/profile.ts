@@ -358,6 +358,40 @@ export const perspectives: Perspective[] = [
   },
 ];
 
+/**
+ * Section 04 Part C — the same three disciplines, shown through the projects
+ * that put them into practice (figures from the case studies in projects.ts).
+ */
+export const connectPerspectives: Perspective[] = [
+  {
+    id: "model",
+    tab: "Model",
+    mode: "STRUCTURES",
+    headline: "Model: CineMate V2.",
+    body: "Two-Tower collaborative filtering fused with DistilBERT content embeddings reached NDCG@10 of 0.1203—79.9% above an SVD baseline.",
+    linkLabel: "Read the CineMate case study",
+    href: "/work/cinemate",
+  },
+  {
+    id: "analyze",
+    tab: "Analyze",
+    mode: "RIPPLES",
+    headline: "Analyze: VolWatch.",
+    body: "Persistence, EWMA, GARCH, XGBoost and LSTM benchmarked on NIFTY 50 volatility; XGBoost cut error by about 15% across 1,679 trading days.",
+    linkLabel: "Read the VolWatch case study",
+    href: "/work/volwatch",
+  },
+  {
+    id: "deploy",
+    tab: "Deploy",
+    mode: "CONSTELLATION",
+    headline: "Deploy: the churn pipeline.",
+    body: "KS-test drift detection triggers retraining behind a Dockerized FastAPI service—0.84 ROC-AUC and 90.1% recall on churners.",
+    linkLabel: "Read the pipeline case study",
+    href: "/work/production-ml-pipeline",
+  },
+];
+
 // ----------------------------------------------------------------------------
 // HOW I WORK (Section 03 accordion + synced steps)
 // ----------------------------------------------------------------------------

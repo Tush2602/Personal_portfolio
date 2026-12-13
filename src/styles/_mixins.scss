@@ -1,3 +1,4 @@
+@use "sass:math";
 @use "tokens" as *;
 
 // ============================================================================
@@ -132,14 +133,19 @@
 }
 
 // Telemetry eyebrow (uppercase mono, tracked)
+// Readability floor: never below 10px, and 11px on phones.
 @mixin eyebrow($size: 10px, $color: $c-muted) {
   font-family: $font-mono;
-  font-size: $size;
+  font-size: math.max($size, 10px);
   font-weight: 400;
   letter-spacing: $tracking-eyebrow;
   line-height: 1.4;
   text-transform: uppercase;
   color: $color;
+
+  @include mobile {
+    font-size: math.max($size, 11px);
+  }
 }
 
 @mixin body-text($size: 1rem, $color: $c-body) {

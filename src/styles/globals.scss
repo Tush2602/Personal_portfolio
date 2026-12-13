@@ -199,6 +199,11 @@ html[data-motion="off"] {
   @include container;
 }
 
+// Skip-link target: focusable for keyboard users, no visible ring on <main>.
+#main:focus {
+  outline: none;
+}
+
 .skip-link {
   position: fixed;
   top: 12px;

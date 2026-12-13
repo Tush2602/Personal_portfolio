@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { heroMetrics, heroStatement } from "@/data/profile";
 import styles from "./HeroMetrics.module.scss";
@@ -26,8 +27,11 @@ export function HeroMetrics() {
               {heroStatement.map((line) => (
                 <span key={line}>{line}</span>
               ))}
+              {/* The ↗ is a real link: the whole cell opens the work archive. */}
+              <Link href="/work" className={styles.statementLink} aria-label="View all work">
+                <ArrowUpRight className={styles.arrow} size={20} strokeWidth={1.4} aria-hidden="true" />
+              </Link>
             </dd>
-            <ArrowUpRight className={styles.arrow} size={20} strokeWidth={1.4} aria-hidden="true" />
           </div>
         </dl>
       </div>

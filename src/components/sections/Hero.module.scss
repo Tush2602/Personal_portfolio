@@ -36,6 +36,16 @@
   @include mobile {
     justify-content: center;
     text-align: center;
+
+    // Two-line tagline on phones: keep the dot inline with the first line.
+    .telemetryItem {
+      display: block;
+    }
+    .dot {
+      margin-right: 8px;
+      vertical-align: 1px;
+    }
+
     p:last-child {
       display: none;
     }
@@ -157,8 +167,8 @@
     margin-top: -6.4rem;
     max-width: 94vw;
     padding: 6px 14px;
-    font-size: 8.5px;
-    letter-spacing: 0.08em;
+    font-size: 10px;
+    letter-spacing: 0.06em;
   }
 }
 

@@ -25,7 +25,8 @@ export function Footer() {
                       className={styles.link}
                       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     >
-                      {s.label} ↗
+                      {s.label} <span aria-hidden="true">↗</span>
+                      {external && <span className="sr-only"> (opens in new tab)</span>}
                     </a>
                   </li>
                 );

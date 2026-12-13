@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { perspectives } from "@/data/profile";
+import { perspectives as defaultPerspectives, type Perspective } from "@/data/profile";
 import { PerspectiveCanvas } from "@/components/canvas/PerspectiveCanvas";
 import { ArrowLink } from "./ArrowLink";
 import styles from "./PerspectiveSwitcher.module.scss";
@@ -12,11 +12,19 @@ interface PerspectiveSwitcherProps {
   variant: "stacked" | "split";
   barLabel: string;
   defaultIndex?: number;
-  /** Override link target for every tab (e.g. "/work") */
+  /** Override link label for every tab */
   linkLabel?: string;
+  /** Tab content (defaults to the Section 01 perspectives) */
+  items?: Perspective[];
 }
 
-export function PerspectiveSwitcher({ variant, barLabel, defaultIndex = 0, linkLabel }: PerspectiveSwitcherProps) {
+export function PerspectiveSwitcher({
+  variant,
+  barLabel,
+  defaultIndex = 0,
+  linkLabel,
+  items: perspectives = defaultPerspectives,
+}: PerspectiveSwitcherProps) {
   const [active, setActive] = useState(defaultIndex);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const uid = useId();

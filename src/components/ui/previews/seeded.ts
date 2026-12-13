@@ -38,7 +38,7 @@ export const C = {
   lineMid: "rgba(255,255,255,0.16)",
   text: "#F4F3EE",
   body: "#9A9890",
-  muted: "#5C5B57",
+  muted: "#807E78",
   accent: "#E85D2A",
   gold: "#F59E0B",
 } as const;

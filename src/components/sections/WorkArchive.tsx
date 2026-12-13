@@ -94,8 +94,12 @@ export function WorkArchive() {
                     {e.title}
                     {e.placeholder && <span className={styles.slot}>Slot</span>}
                   </span>
-                  <span className={styles.rowDesc}>{e.description}</span>
+                  <span className={styles.rowDesc}>
+                    {e.description}
+                    {!e.href && <span className={styles.rowNote}> · GitHub profile</span>}
+                  </span>
                   <ArrowUpRight className={styles.rowArrow} size={18} strokeWidth={1.4} aria-hidden="true" />
+                  <span className="sr-only"> (opens in new tab)</span>
                 </a>
               </m.li>
             ))}

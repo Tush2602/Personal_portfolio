@@ -43,6 +43,8 @@
 }
 
 .link {
+  display: inline-block;
+  padding-block: 7px; // ≥ 24px tap target
   @include eyebrow(10px, $c-body);
   transition: color $dur-base $ease;
   @include focus-ring(3px);

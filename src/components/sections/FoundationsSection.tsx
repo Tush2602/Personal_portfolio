@@ -1,4 +1,4 @@
-import { foundationTimeline, profile, recognition } from "@/data/profile";
+import { connectPerspectives, foundationTimeline, profile, recognition } from "@/data/profile";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { PerspectiveSwitcher } from "@/components/ui/PerspectiveSwitcher";
 import { ArrowLink } from "@/components/ui/ArrowLink";
@@ -105,9 +105,9 @@ export function FoundationsSection() {
         <Reveal className={styles.connect}>
           <PerspectiveSwitcher
             variant="split"
-            barLabel="How the disciplines connect"
+            barLabel="How the disciplines connect — in practice"
             defaultIndex={1}
-            linkLabel="Explore related projects"
+            items={connectPerspectives}
           />
         </Reveal>
 

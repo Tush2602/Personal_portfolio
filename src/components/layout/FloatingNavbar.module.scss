@@ -287,6 +287,11 @@
   }
 }
 
+.drawerLink[aria-current="page"] .drawerLabel {
+  font-style: italic;
+  color: $c-accent;
+}
+
 .drawerIndex {
   @include eyebrow(11px, $c-accent);
   min-width: 22px;
@@ -319,9 +324,18 @@
   gap: 10px 20px;
 
   a {
+    display: inline-block;
+    padding-block: 7px;
     @include eyebrow(10px, $c-body);
     @include focus-ring(2px);
   }
+}
+
+.drawerMetaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
 .drawerMeta {

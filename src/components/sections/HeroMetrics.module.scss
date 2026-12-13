@@ -77,8 +77,39 @@
   @include eyebrow(11px, $c-text);
   letter-spacing: 0.18em;
 
-  span:last-child {
+  span:last-of-type {
     color: $c-accent;
+  }
+}
+
+.statementLink {
+  @include focus-ring(-2px);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .arrow {
+    transition:
+      transform $dur-base $ease,
+      color $dur-base $ease;
+  }
+
+  @include group-hover(".statement") {
+    .arrow {
+      transform: translate(3px, -3px);
+      color: $c-accent;
+    }
+  }
+}
+
+.statement {
+  transition: background $dur-base $ease;
+
+  @include hover {
+    background: $c-surface !important;
   }
 }
 

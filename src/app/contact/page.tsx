@@ -82,6 +82,7 @@ export default function ContactPage() {
                     <span className={styles.cardBlurb}>{c.blurb}</span>
                   </span>
                   <ArrowUpRight size={18} strokeWidth={1.4} aria-hidden="true" className={styles.cardArrow} />
+                  <span className="sr-only"> (opens in new tab)</span>
                 </a>
               </li>
             ))}

@@ -7,6 +7,7 @@ import { ArrowUpRight } from "lucide-react";
 import { ctaNav, drawerNav, primaryNav } from "@/data/navigation";
 import { siteConfig, socialList } from "@/data/site";
 import { RollLink } from "@/components/ui/RollLink";
+import { MotionMenuToggle } from "@/components/ui/MotionToggle";
 import { useScrollListener, useSmoothScroll } from "./SmoothScrollProvider";
 import { useAnchorNavigation } from "@/hooks/useAnchorNavigation";
 import styles from "./FloatingNavbar.module.scss";
@@ -115,12 +116,18 @@ export function FloatingNavbar() {
             <ul className={styles.links}>
               {primaryNav.map((item) => (
                 <li key={item.href}>
-                  <RollLink href={item.href}>{item.label}</RollLink>
+                  <RollLink href={item.href} aria-current={pathname === item.href ? "page" : undefined}>
+                    {item.label}
+                  </RollLink>
                 </li>
               ))}
             </ul>
 
-            <Link href={ctaNav.href} className={styles.cta}>
+            <Link
+              href={ctaNav.href}
+              className={styles.cta}
+              aria-current={pathname === ctaNav.href ? "page" : undefined}
+            >
               <span className={styles.ctaText}>{ctaNav.label}</span>
               <span className={styles.ctaIcon} aria-hidden="true">
                 <ArrowUpRight size={15} strokeWidth={1.6} />
@@ -169,6 +176,7 @@ export function FloatingNavbar() {
                 <Link
                   href={item.href}
                   className={styles.drawerLink}
+                  aria-current={pathname === item.href ? "page" : undefined}
                   onClick={(e) => handleAnchor(e, item.href)}
                 >
                   <span className={styles.drawerIndex}>{String(i + 1).padStart(2, "0")}</span>
@@ -189,12 +197,16 @@ export function FloatingNavbar() {
                       ? { target: "_blank", rel: "noopener noreferrer" }
                       : {})}
                   >
-                    {s.label} ↗
+                    {s.label} <span aria-hidden="true">↗</span>
+                    {(s.key === "linkedin" || s.key === "github") && <span className="sr-only"> (opens in new tab)</span>}
                   </a>
                 </li>
               ))}
             </ul>
-            <p className={styles.drawerMeta}>PEC Chandigarh · India</p>
+            <div className={styles.drawerMetaRow}>
+              <p className={styles.drawerMeta}>PEC Chandigarh · India</p>
+              <MotionMenuToggle />
+            </div>
           </div>
         </div>
       </div>
